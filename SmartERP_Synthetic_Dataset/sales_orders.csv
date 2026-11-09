@@ -1,0 +1,12 @@
+sales_order_id,quotation_id,customer_name,status,created_at
+SO-006,QT-006,Customer 018,delivered,2026-10-13
+SO-008,QT-008,Customer 023,shipped,2026-10-16
+SO-011,QT-011,Customer 001,delivered,2026-10-15
+SO-015,QT-015,Customer 013,confirmed,2026-10-20
+SO-016,QT-016,Customer 011,shipped,2026-10-06
+SO-018,QT-018,Customer 001,processing,2026-10-11
+SO-021,QT-021,Customer 018,processing,2026-10-24
+SO-029,QT-029,Customer 020,processing,2026-10-28
+SO-031,QT-031,Customer 020,delivered,2026-10-01
+SO-035,QT-035,Customer 015,processing,2026-10-08
+SO-038,QT-038,Customer 003,confirmed,2026-10-15
