@@ -457,8 +457,7 @@ def run_tool(name: str, caller: Caller, raw_args: dict, agent: str = "API") -> T
 class ToolPlan(BaseModel):
     tool: Optional[str] = None
     args: dict[str, Any] = {}
-    missing: Optional[str] = None  # لو المعلومة ناقصة، اكتب إيه الناقص
-
+    missing: Optional[str] = None   
 
 class AgentReply(BaseModel):
     answer: str
