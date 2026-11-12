@@ -12,10 +12,9 @@ YESTERDAY = str(date.today() - timedelta(days=1))
 
 @pytest.fixture(autouse=True)
 def fresh_data(tmp_path, monkeypatch):
-    """كل اختبار بيشتغل على نسخة جديدة من data عشان الملفات الأصلية متتغيرش."""
     shutil.copytree(main.DATA, tmp_path / "data")
     monkeypatch.setattr(main, "DATA", tmp_path / "data")
-    monkeypatch.delenv("LLM_API_KEY", raising=False)  # نختبر القواعد البسيطة
+    monkeypatch.delenv("LLM_API_KEY", raising=False)  
 
 
 def who(emp):
@@ -26,9 +25,6 @@ def run(tool, emp, args):
     return main.run_tool(tool, who(emp), args)
 
 
-# مستخدمين للتجربة:
-# EMP-001 موظف مبيعات | EMP-025 مدير مبيعات | EMP-002 موظف مشتريات
-# EMP-005 مدير HR     | EMP-010 مدير مالية
 
 
 # ---------- record_attendance ----------
