@@ -1,0 +1,3 @@
+pydantic>=2.5
+pandas>=2.0      # only used to load the CSVs into the dev/test database
+pytest>=8.0
