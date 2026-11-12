@@ -29,3 +29,4 @@ EVT-027,corr-027,EMP-025,Procurement Agent,create_purchase_order,received,2026-1
 EVT-028,corr-028,system,Procurement Agent,create_purchase_order,draft,2026-10-29,pending
 EVT-029,corr-029,system,Procurement Agent,create_purchase_order,draft,2026-10-22,pending
 EVT-030,corr-030,EMP-005,Procurement Agent,create_purchase_order,approved,2026-10-30,success
+EVT-031,corr-c10e35322ed3,system,Procurement Agent,create_supplier,Created supplier SUP-001,2026-11-12T14:56:26.601882+00:00,success
