@@ -1,4 +1,4 @@
-"""SmartERP - جزء المبيعات والتحليلات: 7 أدوات + Sales Agent + Analytics Agent."""
+
 import os
 import re
 import uuid
@@ -17,11 +17,9 @@ load_dotenv()
 DATA = Path(os.getenv("DATA_DIR", Path(__file__).parent / "data"))
 SALES, INVENTORY, HR = "DPT-01", "DPT-03", "DPT-05"
 
-# أنماط التحقق من المدخلات
 EMP, SKU, WH, QT = r"^EMP-\d{3}$", r"^SKU-\d{3}$", r"^WH-\d{2}$", r"^QT-\d{3}$"
 HHMM = r"^([01]\d|2[0-3]):[0-5]\d$"
 
-# جدول أكواد الأخطاء الثابت
 ERROR_CODES = {
     "ERR_VALIDATION": "مدخل غلط",
     "ERR_FORBIDDEN": "مفيش صلاحية",
@@ -34,7 +32,6 @@ ERROR_CODES = {
 }
 
 
-# ---------- أدوات مساعدة للقراءة والكتابة في ملفات CSV ----------
 def read(name: str) -> pd.DataFrame:
     return pd.read_csv(DATA / f"{name}.csv")
 
@@ -62,7 +59,6 @@ class ToolError(Exception):
         self.code, self.message, self.evidence = code, message, evidence or []
 
 
-# ---------- هوية المتصل (Verified caller) ----------
 class Caller(BaseModel):
     employee_id: str
     role: str
@@ -70,7 +66,6 @@ class Caller(BaseModel):
 
 
 def caller_from_token(token: Optional[str]) -> Optional[Caller]:
-    """التوكن شكله token-EMP-001. ده بديل بسيط لحد ما نستخدم Auth بتاع الفريق."""
     emp_id = (token or "").removeprefix("token-").upper()
     emps = read("employees")
     row = emps[(emps["employee_id"] == emp_id) & (emps["active"] == True)]  # noqa: E712
@@ -81,7 +76,6 @@ def caller_from_token(token: Optional[str]) -> Optional[Caller]:
 
 
 def target_employee(caller: Caller, emp_id: Optional[str]) -> str:
-    """الموظف يشوف نفسه بس. المدير يشوف قسمه. الـ HR يشوف الكل."""
     emp_id = emp_id or caller.employee_id
     privileged = caller.role == "manager" or caller.department_id == HR
     if emp_id != caller.employee_id and not privileged:
@@ -273,7 +267,6 @@ def create_quotation(caller: Caller, a: QuotationIn) -> dict:
             "lines": lines, "evidence": [policy("POL-006")]}
 
 
-# ---------- 5) accept_quotation (أداة مساعدة) ----------
 class QuotationRefIn(BaseModel):
     quotation_id: str = Field(pattern=QT)
 
@@ -301,7 +294,6 @@ def accept_quotation(caller: Caller, a: QuotationRefIn) -> dict:
     return {"quotation_id": a.quotation_id, "status": "accepted"}
 
 
-# ---------- 6) create_sales_order ----------
 class SalesOrderOut(BaseModel):
     sales_order_id: str
     quotation_id: str
@@ -347,7 +339,6 @@ def create_sales_order(caller: Caller, a: QuotationRefIn) -> dict:
             "total": round(total, 2), "lines": lines}
 
 
-# ---------- 7) request_inventory_reservation ----------
 class ReservationIn(BaseModel):
     sku: str = Field(pattern=SKU)
     warehouse_id: str = Field(pattern=WH)
@@ -385,7 +376,7 @@ def request_inventory_reservation(caller: Caller, a: ReservationIn) -> dict:
             "warehouse_id": a.warehouse_id, "quantity": a.quantity, "available_after": have - a.quantity}
 
 
-# ---------- سجل الأدوات + صلاحيات RBAC ----------
+
 @dataclass
 class Tool:
     name: str
@@ -411,7 +402,6 @@ TOOLS = {t.name: t for t in [
          request_inventory_reservation),
 ]}
 
-# كل Agent يشوف أدواته بس (الحضور والإجازات من الـ API بس)
 AGENT_TOOLS = {
     "Sales Agent": ["create_quotation", "accept_quotation", "create_sales_order",
                     "request_inventory_reservation"],
@@ -419,7 +409,6 @@ AGENT_TOOLS = {
 }
 
 
-# ---------- شكل الرد الموحد + سجل المراجعة ----------
 class ToolResult(BaseModel):
     success: bool
     message: str
@@ -464,7 +453,7 @@ def run_tool(name: str, caller: Caller, raw_args: dict, agent: str = "API") -> T
     return res
 
 
-# ---------- الـ Agents ----------
+
 class ToolPlan(BaseModel):
     tool: Optional[str] = None
     args: dict[str, Any] = {}
@@ -480,7 +469,7 @@ class AgentReply(BaseModel):
 
 
 def llm_plan(agent: str, question: str) -> Optional[ToolPlan]:
-    """لو في مفتاح LLM بيختار الأداة. لو مفيش بيرجع None ونستخدم القواعد البسيطة."""
+
     key = os.getenv("LLM_API_KEY")
     if not key:
         return None
@@ -516,7 +505,7 @@ def rule_plan(agent: str, question: str) -> ToolPlan:
     disc = re.search(r"(?:خصم|discount)\s*[:=]?\s*(\d+(?:\.\d+)?)", q)
     dates = re.findall(r"\d{4}-\d{2}-\d{2}", question)
 
-    def need(**fields):  # بيرجع ToolPlan بالناقص لو أي حقل مش موجود
+    def need(**fields):   
         miss = [k for k, v in fields.items() if v is None]
         return miss
 
@@ -561,7 +550,7 @@ def rule_plan(agent: str, question: str) -> ToolPlan:
 def ask_agent(agent: str, caller: Caller, question: str) -> AgentReply:
     try:
         plan = llm_plan(agent, question)
-    except Exception as e:  # لو في مفتاح LLM الاستخدام إجباري: منرجعش للقواعد، نقول السبب
+    except Exception as e:  
         print(f"[LLM FAILED] {type(e).__name__}: {e}", flush=True)
         return AgentReply(answer=f"[LLM FAILED] {type(e).__name__}: {e}",
                           success=False, insufficient_evidence=False)
@@ -581,7 +570,7 @@ def ask_agent(agent: str, caller: Caller, question: str) -> AgentReply:
         result=res.model_dump())
 
 
-# ---------- FastAPI ----------
+
 app = FastAPI(title="SmartERP - Sales & Analytics")
 AGENT_URLS = {"sales": "Sales Agent", "analytics": "Analytics Agent"}
 
