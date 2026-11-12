@@ -1,0 +1,9 @@
+supplier_id,supplier_name,country,rating,reliability_score,quality_score,active
+SUP-001,Supplier 001,Egypt,4.7,0.74,0.76,True
+SUP-002,Supplier 002,Egypt,4.6,0.93,0.95,True
+SUP-003,Supplier 003,Egypt,3.6,0.72,0.73,True
+SUP-004,Supplier 004,Egypt,4.4,0.79,0.85,True
+SUP-005,Supplier 005,Egypt,3.5,0.97,0.72,True
+SUP-006,Supplier 006,Egypt,4.4,0.86,0.93,True
+SUP-007,Supplier 007,Egypt,3.4,0.98,0.9,True
+SUP-008,Supplier 008,Egypt,4.4,0.78,0.72,True
