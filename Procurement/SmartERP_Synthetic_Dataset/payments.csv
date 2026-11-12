@@ -1,7 +1,0 @@
-payment_id,invoice_id,supplier_id,amount,currency,payment_date,status
-PAY-001,INV-003,SUP-002,128233.0,EGP,2026-11-11,completed
-PAY-002,INV-005,SUP-007,9403.0,EGP,2026-11-25,pending
-PAY-003,INV-009,SUP-005,4732.5,EGP,2026-11-16,completed
-PAY-004,INV-015,SUP-004,17191.5,EGP,2026-11-21,pending
-PAY-005,INV-021,SUP-001,85125.5,EGP,2026-11-20,pending
-PAY-006,INV-027,SUP-008,94249.5,EGP,2026-11-18,pending
