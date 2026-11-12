@@ -1,0 +1,7 @@
+invoice_id,supplier_id,po_id,invoice_amount,currency,status,extracted_confidence
+INV-003,SUP-002,PO-003,128233.0,EGP,paid,0.81
+INV-005,SUP-007,PO-005,9403.0,EGP,matched,0.93
+INV-009,SUP-005,PO-009,4732.5,EGP,discrepancy,0.75
+INV-015,SUP-004,PO-015,17191.5,EGP,discrepancy,0.72
+INV-021,SUP-001,PO-021,85125.5,EGP,paid,0.79
+INV-027,SUP-008,PO-027,94249.5,EGP,discrepancy,0.83

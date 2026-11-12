@@ -1,0 +1,4 @@
+warehouse_id,name,location,capacity_units
+WH-01,Main Warehouse,Cairo,5000
+WH-02,Alexandria Warehouse,Alexandria,3000
+WH-03,Delta Warehouse,Tanta,2500
