@@ -195,3 +195,6 @@ class ReconciliationResult(BaseModel):
     review_reasons: list[str] = Field(default_factory=list)
     auth_verified: bool = False
     auth_state: str = "missing_auth_context"
+    approved_review_id: Optional[str] = None
+    approved_review_version: Optional[int] = None
+    approved_reviewer_id: Optional[str] = None

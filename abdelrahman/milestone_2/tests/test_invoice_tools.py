@@ -586,8 +586,11 @@ class TestPhase2InvoiceHardeningAndThreeWayMatching:
                 ),
             )
         )
-        assert clean_080.status == "success"
-        assert clean_080.data["review_status"] == "pass"
+        # M4.3c: InvoiceOverrideInput alone cannot establish approval without a persisted approved review.
+        assert clean_080.status == "needs_review"
+        assert clean_080.error_code == "REVIEW_REQUIRED"
+        assert clean_080.data["review_status"] == "needs_review"
+        assert clean_080.data["low_confidence_extraction"] is False
 
     def test_non_finite_and_boolean_override_inputs_rejected_by_schema(self):
         """NaN/Inf/bool values in invoice override or tolerance fail schema validation cleanly."""

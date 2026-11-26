@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import uuid
 from collections import defaultdict
-from typing import Any, Optional
+from typing import TYPE_CHECKING, Any, Optional
 
 from abdelrahman.milestone_1.schemas.m1_schemas import (
     CitationEvidence,
@@ -48,6 +48,14 @@ from abdelrahman.milestone_2.schemas.invoice_schemas import (
     ReconcileInvoiceInput,
     ReconciliationResult,
 )
+
+if TYPE_CHECKING:
+    from smarterp_hr.core import CallerContext
+
+    from abdelrahman.milestone_4.document_review import (
+        ApprovedInvoiceReview,
+        DocumentReviewService,
+    )
 
 
 _EXPECTED_DATASET_CURRENCY = "EGP"
@@ -411,8 +419,329 @@ def _evaluate_payments(
     }
 
 
+def _map_approved_effective_data(
+    *,
+    approved: "ApprovedInvoiceReview",
+    inv_id: str,
+    base_inv_row: dict[str, Any],
+    pos_by_id: dict[str, dict[str, str]],
+    suppliers_by_id: dict[str, dict[str, str]],
+    products_by_sku: dict[str, dict[str, str]],
+) -> tuple[dict[str, Any], Optional[str], Optional[str], list[str]]:
+    """
+    Safely map ``ApprovedInvoiceReview.effective_data`` into ``inv_row``.
+
+    Never uses ``original_extracted``, never assumes ``supplier_name == supplier_id``
+    or ``po_reference == po_id``, and never fabricates SKUs.
+    """
+    eff = approved.effective_data
+    mapped = dict(base_inv_row)
+    reasons: list[str] = []
+    err_code: Optional[str] = None
+
+    def _set_err(code: str, msg: str) -> None:
+        nonlocal err_code
+        if err_code is None:
+            err_code = code
+        reasons.append(msg)
+
+    # 1. invoice_number cross-check
+    eff_inv_num = eff.get("invoice_number")
+    if isinstance(eff_inv_num, str) and eff_inv_num.strip():
+        if eff_inv_num.strip().upper() != inv_id:
+            _set_err(
+                "INVOICE_NUMBER_MISMATCH",
+                f"Approved review effective_data invoice_number does not match '{inv_id}'.",
+            )
+
+    # 2. supplier_name -> unique active supplier_id via suppliers.csv
+    eff_supplier_name = eff.get("supplier_name")
+    if isinstance(eff_supplier_name, str) and eff_supplier_name.strip():
+        target_name = normalize_text(eff_supplier_name)
+        active_matches = [
+            row
+            for row in suppliers_by_id.values()
+            if normalize_text(row.get("supplier_name")) == target_name
+            and normalize_text(row.get("active")) == "true"
+        ]
+        if len(active_matches) == 1:
+            mapped["supplier_id"] = (active_matches[0].get("supplier_id") or "").strip().upper()
+        elif len(active_matches) > 1:
+            _set_err(
+                "AMBIGUOUS_SUPPLIER",
+                "Approved review supplier_name matches multiple active suppliers in suppliers.csv.",
+            )
+        else:
+            _set_err(
+                "SUPPLIER_MAPPING_ERROR",
+                "Approved review supplier_name did not resolve to an active supplier in suppliers.csv.",
+            )
+
+    # 3. po_reference -> authoritative purchase_orders.csv lookup
+    eff_po_ref = eff.get("po_reference")
+    if isinstance(eff_po_ref, str) and eff_po_ref.strip():
+        po_key = eff_po_ref.strip().upper()
+        po_row = pos_by_id.get(po_key)
+        if po_row is None:
+            _set_err(
+                "INVALID_PO_MAPPING",
+                f"Approved review po_reference '{po_key}' was not found in purchase_orders.csv.",
+            )
+        else:
+            mapped["po_id"] = po_key
+
+    # 4. contract_reference -> evidence only (never replaces PO/GR validation)
+    raw_contract_ref = eff.get("contract_reference")
+    contract_ref = (
+        raw_contract_ref.strip()
+        if isinstance(raw_contract_ref, str) and raw_contract_ref.strip()
+        else None
+    )
+
+    # 5. total_amount -> finite, non-negative float
+    if eff.get("total_amount") is not None:
+        raw_total = eff.get("total_amount")
+        if isinstance(raw_total, bool):
+            _set_err(
+                "INVALID_EFFECTIVE_DATA",
+                "Approved review total_amount must be numeric, not boolean.",
+            )
+        else:
+            parsed_total, total_err = parse_finite_float(
+                raw_total, field_name="effective_data.total_amount", min_value=0.0
+            )
+            if total_err is not None or parsed_total is None:
+                _set_err(
+                    "INVALID_EFFECTIVE_DATA",
+                    "Approved review total_amount is invalid or negative.",
+                )
+            else:
+                mapped["invoice_amount"] = float(parsed_total)
+
+    # 6. currency
+    eff_currency = eff.get("currency")
+    if isinstance(eff_currency, str) and eff_currency.strip():
+        mapped["currency"] = eff_currency.strip().upper()
+
+    # 7. line_items -> validate structure/quantities and resolve product_name uniquely
+    eff_lines = eff.get("line_items")
+    if isinstance(eff_lines, list) and eff_lines:
+        products_by_name: dict[str, list[dict[str, str]]] = defaultdict(list)
+        for prod in products_by_sku.values():
+            if normalize_text(prod.get("active")) == "true":
+                pname = normalize_text(prod.get("product_name"))
+                if pname:
+                    products_by_name[pname].append(prod)
+
+        normalized_lines: list[dict[str, Any]] = []
+        for idx, item in enumerate(eff_lines):
+            if not isinstance(item, dict):
+                _set_err(
+                    "INVALID_LINE_ITEM",
+                    f"Approved review line_items[{idx}] must be an object.",
+                )
+                continue
+
+            raw_qty = item.get("quantity")
+            if isinstance(raw_qty, bool):
+                _set_err(
+                    "INVALID_LINE_ITEM",
+                    f"Approved review line_items[{idx}] quantity must be numeric.",
+                )
+                continue
+            qty_f, qty_err = parse_finite_float(
+                raw_qty, field_name=f"effective_data.line_items[{idx}].quantity", min_value=0.0
+            )
+            if qty_err is not None or qty_f is None or not qty_f.is_integer():
+                _set_err(
+                    "INVALID_LINE_ITEM",
+                    f"Approved review line_items[{idx}] quantity must be a non-negative integer.",
+                )
+                continue
+
+            raw_price = item.get("unit_price")
+            if raw_price is None or isinstance(raw_price, bool):
+                _set_err(
+                    "INVALID_LINE_ITEM",
+                    f"Approved review line_items[{idx}] unit_price must be a finite number.",
+                )
+                continue
+            price_f, price_err = parse_finite_float(
+                raw_price, field_name=f"effective_data.line_items[{idx}].unit_price", min_value=0.0
+            )
+            if price_err is not None or price_f is None:
+                _set_err(
+                    "INVALID_LINE_ITEM",
+                    f"Approved review line_items[{idx}] unit_price is invalid.",
+                )
+                continue
+
+            raw_sku = item.get("sku")
+            resolved_sku: Optional[str] = None
+            if isinstance(raw_sku, str) and raw_sku.strip():
+                candidate_sku = raw_sku.strip().upper()
+                if candidate_sku not in products_by_sku:
+                    _set_err(
+                        "INVALID_LINE_ITEM",
+                        f"Approved review line_items[{idx}] SKU '{candidate_sku}' does not exist in products.csv.",
+                    )
+                    continue
+                resolved_sku = candidate_sku
+            else:
+                raw_pname = item.get("product_name") or item.get("description") or item.get("name")
+                if not isinstance(raw_pname, str) or not raw_pname.strip():
+                    _set_err(
+                        "INVALID_LINE_ITEM",
+                        f"Approved review line_items[{idx}] is missing both sku and product_name.",
+                    )
+                    continue
+                matches = products_by_name.get(normalize_text(raw_pname), [])
+                if len(matches) != 1:
+                    _set_err(
+                        "INVALID_LINE_ITEM",
+                        f"Approved review line_items[{idx}] product_name could not be uniquely resolved in products.csv.",
+                    )
+                    continue
+                resolved_sku = (matches[0].get("sku") or "").strip().upper()
+
+            normalized_lines.append(
+                {
+                    "sku": resolved_sku,
+                    "quantity": int(qty_f),
+                    "unit_price": float(price_f),
+                }
+            )
+
+        if err_code is None:
+            mapped["line_items"] = normalized_lines
+
+    return mapped, contract_ref, err_code, reasons
+
+
+def _validate_effective_confidence(
+    raw_confidence: Any,
+) -> tuple[Optional[float], Optional[str]]:
+    """
+    Validate ``effective_data["confidence_score"]`` when present.
+
+    Returns ``(parsed_confidence, error_message)``. When ``raw_confidence is None``,
+    returns ``(None, None)`` so callers preserve existing confidence behavior.
+    """
+    if raw_confidence is None:
+        return None, None
+    if isinstance(raw_confidence, bool):
+        return None, "confidence_score must be numeric, not boolean."
+    parsed_confidence, parse_error = parse_finite_float(
+        raw_confidence,
+        field_name="effective_data.confidence_score",
+        min_value=0.0,
+        max_value=1.0,
+    )
+    if parse_error is not None or parsed_confidence is None:
+        return None, "confidence_score must be finite and between 0.0 and 1.0."
+    return float(parsed_confidence), None
+
+
+def _evaluate_persisted_review_gate(
+    *,
+    review_service: "DocumentReviewService",
+    document_id: str,
+    inv_id: str,
+    caller: "CallerContext",
+    base_inv_row: dict[str, Any],
+    pos_by_id: dict[str, dict[str, str]],
+    suppliers_by_id: dict[str, dict[str, str]],
+    products_by_sku: dict[str, dict[str, str]],
+) -> tuple[
+    dict[str, Any],
+    Optional[str],
+    Optional[int],
+    Optional[str],
+    Optional[str],
+    Optional[str],
+    list[str],
+    bool,
+]:
+    """Invoke the M4.3c review gate and validate/map ``effective_data``."""
+    from abdelrahman.milestone_4.document_review import ReviewError
+
+    try:
+        approved_review = review_service.get_approved_invoice_for_reconciliation(
+            document_id, inv_id, caller=caller
+        )
+    except ReviewError as exc:
+        return (
+            base_inv_row,
+            None,
+            None,
+            None,
+            None,
+            exc.error_code,
+            [f"Persisted document review gate failed ({exc.error_code})."],
+            False,
+        )
+
+    approved_review_id = approved_review.review_id
+    approved_review_version = approved_review.version
+    approved_reviewer_id = approved_review.reviewer_id
+
+    mapped_row, contract_ref_evidence, map_err_code, map_reasons = (
+        _map_approved_effective_data(
+            approved=approved_review,
+            inv_id=inv_id,
+            base_inv_row=base_inv_row,
+            pos_by_id=pos_by_id,
+            suppliers_by_id=suppliers_by_id,
+            products_by_sku=products_by_sku,
+        )
+    )
+    if map_err_code is not None:
+        return (
+            base_inv_row,
+            approved_review_id,
+            approved_review_version,
+            approved_reviewer_id,
+            contract_ref_evidence,
+            map_err_code,
+            map_reasons,
+            False,
+        )
+
+    parsed_confidence, conf_err = _validate_effective_confidence(
+        approved_review.effective_data.get("confidence_score")
+    )
+    if conf_err is not None:
+        return (
+            base_inv_row,
+            approved_review_id,
+            approved_review_version,
+            approved_reviewer_id,
+            contract_ref_evidence,
+            "INVALID_EFFECTIVE_DATA",
+            [f"Approved review effective_data is invalid: {conf_err}"],
+            False,
+        )
+
+    if parsed_confidence is not None:
+        mapped_row["extracted_confidence"] = parsed_confidence
+
+    return (
+        mapped_row,
+        approved_review_id,
+        approved_review_version,
+        approved_reviewer_id,
+        contract_ref_evidence,
+        None,
+        [],
+        True,
+    )
+
+
 def reconcile_supplier_invoice(
     params: ReconcileInvoiceInput,
+    *,
+    review_service: Optional["DocumentReviewService"] = None,
+    caller: Optional["CallerContext"] = None,
 ) -> ToolStandardResponse:
     """
     Reconcile a supplier invoice against its Purchase Order, PO lines,
@@ -596,6 +925,138 @@ def reconcile_supplier_invoice(
             error_code="INVOICE_NOT_FOUND",
         )
 
+    pos_by_id = _index_first_by_key(load_dataset_records("purchase_orders"), "po_id")
+    po_lines_by_po = _group_by_key(load_dataset_records("purchase_order_lines"), "po_id")
+    grs_by_po = _group_by_key(load_dataset_records("goods_receipts"), "po_id")
+    suppliers_by_id = _index_first_by_key(load_dataset_records("suppliers"), "supplier_id")
+    products_by_sku = _index_first_by_key(load_dataset_records("products"), "sku")
+
+    missing_records: list[str] = []
+    review_reasons: list[str] = []
+    block_reasons: list[str] = []
+    matched_fields: list[str] = []
+
+    # Authoritative documents.csv lookup (never established by InvoiceOverrideInput)
+    document_id: Optional[str] = None
+    document_needs_review: Optional[bool] = override_needs_review_flag
+    for doc in load_dataset_records("documents"):
+        if (
+            normalize_text(doc.get("document_type")) == "invoice"
+            and (doc.get("related_id") or "").strip().upper() == inv_id
+        ):
+            document_id = doc.get("document_id", "").strip() or None
+            if not using_override:
+                document_needs_review = normalize_text(doc.get("needs_review")) == "true"
+                if inv_row["extracted_confidence"] is None and (doc.get("confidence") or "").strip():
+                    doc_conf, doc_conf_err = parse_finite_float(
+                        doc.get("confidence"),
+                        field_name=f"documents[{document_id}].confidence",
+                        min_value=0.0,
+                        max_value=1.0,
+                    )
+                    if doc_conf_err:
+                        return _finalize_invoice_response(
+                            correlation_id=correlation_id,
+                            params=params,
+                            auth_res=auth_res,
+                            status="failed",
+                            summary=f"INVALID_NUMERIC_DATA: {doc_conf_err}",
+                            data={"invoice_id": inv_row["invoice_id"], "error_code": "INVALID_NUMERIC_DATA"},
+                            validation_messages=validation_messages + [doc_conf_err],
+                            evidence=evidence,
+                            approval_required=False,
+                            error_code="INVALID_NUMERIC_DATA",
+                        )
+                    inv_row["extracted_confidence"] = doc_conf
+            evidence.append(
+                CitationEvidence(
+                    document_id=doc["document_id"],
+                    document_title="Document Extraction Metadata",
+                    chunk_id=f"{doc['document_id']}-DOC",
+                    page_number=1,
+                    citation_text=(
+                        f"Document {doc['document_id']} ({doc['storage_url']}): "
+                        f"confidence={doc['confidence']}, needs_review={doc['needs_review']}"
+                    ),
+                    relevance_score=1.0,
+                )
+            )
+            break
+
+    # M4.3c Trusted Document Review Gate
+    approved_review_id: Optional[str] = None
+    approved_review_version: Optional[int] = None
+    approved_reviewer_id: Optional[str] = None
+    gate_error_code: Optional[str] = None
+    review_gate_satisfied = False
+    contract_ref_evidence: Optional[str] = None
+
+    csv_conf = inv_row["extracted_confidence"]
+    csv_requires_review = (not using_override) and (
+        document_needs_review is True
+        or csv_conf is None
+        or csv_conf < CONFIDENCE_REVIEW_THRESHOLD
+    )
+
+    if using_override:
+        if review_service is not None and caller is not None and document_id is not None:
+            (
+                inv_row,
+                approved_review_id,
+                approved_review_version,
+                approved_reviewer_id,
+                contract_ref_evidence,
+                gate_error_code,
+                gate_reasons,
+                review_gate_satisfied,
+            ) = _evaluate_persisted_review_gate(
+                review_service=review_service,
+                document_id=document_id,
+                inv_id=inv_id,
+                caller=caller,
+                base_inv_row=inv_row,
+                pos_by_id=pos_by_id,
+                suppliers_by_id=suppliers_by_id,
+                products_by_sku=products_by_sku,
+            )
+            review_reasons.extend(gate_reasons)
+            if review_gate_satisfied:
+                matched_fields.append("persisted_document_review")
+        else:
+            gate_error_code = "REVIEW_REQUIRED"
+            review_reasons.append(
+                "Persisted approved document review is required; caller-supplied InvoiceOverrideInput cannot establish approval."
+            )
+    elif csv_requires_review:
+        if review_service is None or caller is None or document_id is None:
+            gate_error_code = "REVIEW_REQUIRED"
+            review_reasons.append(
+                f"Persisted approved document review is required for invoice '{inv_row['invoice_id']}' before reconciliation."
+            )
+        else:
+            (
+                inv_row,
+                approved_review_id,
+                approved_review_version,
+                approved_reviewer_id,
+                contract_ref_evidence,
+                gate_error_code,
+                gate_reasons,
+                review_gate_satisfied,
+            ) = _evaluate_persisted_review_gate(
+                review_service=review_service,
+                document_id=document_id,
+                inv_id=inv_id,
+                caller=caller,
+                base_inv_row=inv_row,
+                pos_by_id=pos_by_id,
+                suppliers_by_id=suppliers_by_id,
+                products_by_sku=products_by_sku,
+            )
+            review_reasons.extend(gate_reasons)
+            if review_gate_satisfied:
+                matched_fields.append("persisted_document_review")
+
     po_id = inv_row["po_id"]
     inv_supplier_id = inv_row["supplier_id"]
     invoice_amount = float(inv_row["invoice_amount"])
@@ -625,17 +1086,17 @@ def reconcile_supplier_invoice(
             relevance_score=1.0,
         )
     )
-
-    pos_by_id = _index_first_by_key(load_dataset_records("purchase_orders"), "po_id")
-    po_lines_by_po = _group_by_key(load_dataset_records("purchase_order_lines"), "po_id")
-    grs_by_po = _group_by_key(load_dataset_records("goods_receipts"), "po_id")
-    suppliers_by_id = _index_first_by_key(load_dataset_records("suppliers"), "supplier_id")
-    products_by_sku = _index_first_by_key(load_dataset_records("products"), "sku")
-
-    missing_records: list[str] = []
-    review_reasons: list[str] = []
-    block_reasons: list[str] = []
-    matched_fields: list[str] = []
+    if contract_ref_evidence:
+        evidence.append(
+            CitationEvidence(
+                document_id=contract_ref_evidence,
+                document_title="Referenced Contract (Evidence Only)",
+                chunk_id=f"{contract_ref_evidence}-REF",
+                page_number=1,
+                citation_text=f"Contract reference '{contract_ref_evidence}' recorded from approved review.",
+                relevance_score=1.0,
+            )
+        )
 
     if duplicate_invoices:
         block_reasons.append(
@@ -702,6 +1163,8 @@ def reconcile_supplier_invoice(
             if duplicate_invoices
             else "DUPLICATE_PAYMENT"
             if payment_info["duplicate_payments"]
+            else gate_error_code
+            if (gate_error_code is not None and not using_override) or (gate_error_code == "INVALID_PO_MAPPING")
             else "PO_NOT_FOUND"
         )
         result = ReconciliationResult(
@@ -711,6 +1174,8 @@ def reconcile_supplier_invoice(
             invoice_amount=invoice_amount,
             currency=inv_currency,
             invoice_status=inv_status,
+            document_id=document_id,
+            document_needs_review=document_needs_review,
             extracted_confidence=extracted_confidence,
             confidence_threshold_used=CONFIDENCE_REVIEW_THRESHOLD,
             payment_status=payment_info["payment_status"],
@@ -726,6 +1191,9 @@ def reconcile_supplier_invoice(
             review_reasons=block_reasons + review_reasons,
             auth_verified=auth_verified,
             auth_state=auth_res.auth_state,
+            approved_review_id=approved_review_id,
+            approved_review_version=approved_review_version,
+            approved_reviewer_id=approved_reviewer_id,
         )
         return _finalize_invoice_response(
             correlation_id=correlation_id,
@@ -1129,75 +1597,30 @@ def reconcile_supplier_invoice(
             matched_fields.append("invoice_vs_po_total")
 
     # 5. Document review metadata & confidence gate (threshold 0.80 grounded in documents.csv)
-    document_id: Optional[str] = None
-    document_needs_review: Optional[bool] = override_needs_review_flag
     low_confidence_extraction = False
     missing_extracted_confidence = False
 
-    if not using_override:
-        for doc in load_dataset_records("documents"):
-            if (
-                normalize_text(doc.get("document_type")) == "invoice"
-                and (doc.get("related_id") or "").strip().upper() == inv_id
-            ):
-                document_id = doc.get("document_id", "").strip() or None
-                document_needs_review = normalize_text(doc.get("needs_review")) == "true"
-                if extracted_confidence is None and (doc.get("confidence") or "").strip():
-                    doc_conf, doc_conf_err = parse_finite_float(
-                        doc.get("confidence"),
-                        field_name=f"documents[{document_id}].confidence",
-                        min_value=0.0,
-                        max_value=1.0,
-                    )
-                    if doc_conf_err:
-                        return _finalize_invoice_response(
-                            correlation_id=correlation_id,
-                            params=params,
-                            auth_res=auth_res,
-                            status="failed",
-                            summary=f"INVALID_NUMERIC_DATA: {doc_conf_err}",
-                            data={"invoice_id": inv_row["invoice_id"], "error_code": "INVALID_NUMERIC_DATA"},
-                            validation_messages=validation_messages + [doc_conf_err],
-                            evidence=evidence,
-                            approval_required=False,
-                            error_code="INVALID_NUMERIC_DATA",
-                        )
-                    extracted_confidence = doc_conf
-                evidence.append(
-                    CitationEvidence(
-                        document_id=doc["document_id"],
-                        document_title="Document Extraction Metadata",
-                        chunk_id=f"{doc['document_id']}-DOC",
-                        page_number=1,
-                        citation_text=(
-                            f"Document {doc['document_id']} ({doc['storage_url']}): "
-                            f"confidence={doc['confidence']}, needs_review={doc['needs_review']}"
-                        ),
-                        relevance_score=1.0,
-                    )
-                )
-                break
+    if not review_gate_satisfied:
+        if document_needs_review is True:
+            review_reasons.append(
+                f"Linked extraction metadata {document_id or inv_row['invoice_id']} carries needs_review=True "
+                f"(confidence={extracted_confidence})."
+            )
 
-    if document_needs_review is True:
-        review_reasons.append(
-            f"Linked extraction metadata {document_id or inv_row['invoice_id']} carries needs_review=True "
-            f"(confidence={extracted_confidence})."
-        )
+        if extracted_confidence is None:
+            missing_extracted_confidence = True
+            low_confidence_extraction = True
+            review_reasons.append(
+                f"Missing extracted_confidence for invoice '{inv_row['invoice_id']}'; manual review required."
+            )
+        elif extracted_confidence < CONFIDENCE_REVIEW_THRESHOLD:
+            low_confidence_extraction = True
+            review_reasons.append(
+                f"Extraction confidence {extracted_confidence:.2f} is below "
+                f"{CONFIDENCE_REVIEW_THRESHOLD:.2f} threshold; manual review required."
+            )
 
-    if extracted_confidence is None:
-        missing_extracted_confidence = True
-        low_confidence_extraction = True
-        review_reasons.append(
-            f"Missing extracted_confidence for invoice '{inv_row['invoice_id']}'; manual review required."
-        )
-    elif extracted_confidence < CONFIDENCE_REVIEW_THRESHOLD:
-        low_confidence_extraction = True
-        review_reasons.append(
-            f"Extraction confidence {extracted_confidence:.2f} is below "
-            f"{CONFIDENCE_REVIEW_THRESHOLD:.2f} threshold; manual review required."
-        )
-
-    if normalize_text(inv_status) == "discrepancy":
+    if normalize_text(inv_status) == "discrepancy" and not review_gate_satisfied:
         review_reasons.append(
             f"Source invoice {inv_row['invoice_id']} carries status='discrepancy' in invoices.csv."
         )
@@ -1240,7 +1663,11 @@ def reconcile_supplier_invoice(
         review_status = "needs_review"
         status = "needs_review"
         approval_required = True
-        if po_unknown_status:
+        if (not using_override and gate_error_code is not None) or (
+            using_override and approved_review_id is not None and gate_error_code is not None
+        ):
+            error_code = gate_error_code
+        elif po_unknown_status:
             error_code = "UNKNOWN_PO_STATUS"
         elif missing_goods_receipts:
             error_code = "MISSING_GOODS_RECEIPT"
@@ -1266,6 +1693,8 @@ def reconcile_supplier_invoice(
             and normalized_po_status in _APPROVED_PO_STATUSES
         ):
             error_code = "MISSING_EXTRACTED_CONFIDENCE"
+        elif gate_error_code is not None:
+            error_code = gate_error_code
         else:
             error_code = "RECONCILIATION_REVIEW_REQUIRED"
         summary = (
@@ -1324,6 +1753,7 @@ def reconcile_supplier_invoice(
             "supplier_id": supplier_lookup_id,
             "receipt_ids": [g.get("receipt_id", "") for g in po_grs],
             "payment_ids": payment_info["payment_ids"],
+            **({"contract_reference": contract_ref_evidence} if contract_ref_evidence else {}),
         },
         matched_fields=matched_fields,
         missing_records=missing_records,
@@ -1334,6 +1764,9 @@ def reconcile_supplier_invoice(
         review_reasons=all_issues,
         auth_verified=auth_verified,
         auth_state=auth_res.auth_state,
+        approved_review_id=approved_review_id,
+        approved_review_version=approved_review_version,
+        approved_reviewer_id=approved_reviewer_id,
     )
 
     return _finalize_invoice_response(
@@ -1357,5 +1790,8 @@ def reconcile_supplier_invoice(
             "duplicate_invoices": duplicate_invoices,
             "duplicate_payments": payment_info["duplicate_payments"],
             "duplicate_request_detected": duplicate_request_detected,
+            "approved_review_id": approved_review_id,
+            "approved_review_version": approved_review_version,
+            "approved_reviewer_id": approved_reviewer_id,
         },
     )
