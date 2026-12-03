@@ -2,7 +2,6 @@
 
 SmartERP integrates the five department codebases behind one **Master Orchestrator**. The user can type a request in ordinary language; the orchestrator uses Groq tool calling to select registered department tools, execute one or more operations across departments, pass results between steps, and return a plain-language answer.
 
-The project includes a Streamlit UI (`UI.py`) and Knowledge/Documentation RAG. n8n and the unfinished persisted invoice-review approval workflow are intentionally excluded. The terminal interface in `main.py` remains available.
 
 ## Departments
 - `Procurement/` — supplier, product search, purchase request, supplier comparison, purchase planning, and draft purchase orders.
@@ -15,7 +14,7 @@ The project includes a Streamlit UI (`UI.py`) and Knowledge/Documentation RAG. n
 Run these commands from the folder containing `main.py`:
 
 ```powershell
-py -3.11 -m venv .venv
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
