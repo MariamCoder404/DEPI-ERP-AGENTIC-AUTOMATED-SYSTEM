@@ -1,9 +1,0 @@
-policy_id,title,content,access_scope,version
-POL-001,Procurement Approval Policy,"Purchase orders above 50,000 EGP require manager approval before creation.",all,v1.0
-POL-002,Budget Control Policy,Purchases must not exceed the remaining department budget.,"finance,manager",v1.0
-POL-003,Supplier Selection Policy,"Supplier selection must consider price, lead time, quality, and reliability.","procurement,manager",v1.0
-POL-004,Inventory Replenishment Policy,Replenishment plans must maintain safety stock and avoid stockouts.,"inventory,manager",v1.0
-POL-005,Leave Policy,Annual leave requests require manager approval and available leave balance.,"hr,employee",v1.0
-POL-006,Discount Policy,Sales discounts above 10 percent require sales manager approval.,"sales,manager",v1.0
-POL-007,Invoice Reconciliation Policy,Invoices with amount mismatches must be reviewed before payment.,"finance,manager",v1.0
-POL-008,Data Access Policy,Employees may access only HR and business records authorized for their role.,all,v1.0
