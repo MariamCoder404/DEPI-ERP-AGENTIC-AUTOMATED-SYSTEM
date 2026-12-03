@@ -1,0 +1,1130 @@
+2026-12-02 21:57:34,428 | ERROR | smarterp.agent.knowledge_document | Tool 'retrieve_policy' raised an unexpected exception
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 424, in _execute
+    raw_response = tool_fn(validated_input)
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 212, in _boom
+    raise RuntimeError("boom sk-1234567890abcdefghij")
+RuntimeError: boom sk-1234567890abcdefghij
+2026-12-02 21:57:35,553 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:35,555 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-fail-policy
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:35,556 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:35,559 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 397, in _execute
+    tool_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<8 lines>...
+        audit_metadata={"component": "tool", "tool_name": tool_name},
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:35,561 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_completed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 474, in _execute
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=caller.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:35,563 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-fail-policy
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:35,989 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_received
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 344, in _fail_on_receive
+    raise AuditPersistenceError("disk full on request_received")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full on request_received
+2026-12-02 21:57:36,017 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_completed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 365, in _fail_terminal
+    raise AuditPersistenceError("disk full on request_completed")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full on request_completed
+2026-12-02 21:57:36,024 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_received
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 21:57:36,024 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event input_guardrail_completed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 21:57:36,025 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event agent_routed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 21:57:36,025 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_output_guardrail_completed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 21:57:36,026 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_completed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/smarterp_agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 21:57:36,707 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:36,708 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-agent-sec-1
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:36,709 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:36,709 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 397, in _execute
+    tool_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<8 lines>...
+        audit_metadata={"component": "tool", "tool_name": tool_name},
+    )
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:36,710 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_completed
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 474, in _execute
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=caller.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:36,711 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-agent-sec-1
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/smarterp_finalwork/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 21:57:38,484 | INFO | smarterp | actor=SYSTEM department=procurement tool=search_products outcome=success details=
+2026-12-02 21:57:38,504 | INFO | smarterp | actor=SYSTEM department=inventory tool=get_stock_availability outcome=success details=
+2026-12-02 21:57:38,506 | INFO | smarterp | actor=SYSTEM department=hr tool=get_employee outcome=success details=
+2026-12-02 21:57:38,510 | ERROR | smarterp | Department operation failed: sales.not_a_tool
+Traceback (most recent call last):
+  File "/mnt/data/smarterp_finalwork/SmartERP/orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+  File "/mnt/data/smarterp_finalwork/SmartERP/services/sales_service.py", line 7, in invoke
+    if caller is None: raise ValueError(f'Unknown or inactive Sales caller: {employee_id}')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unknown or inactive Sales caller: SYSTEM
+2026-12-02 21:57:38,510 | INFO | smarterp | actor=SYSTEM department=sales tool=not_a_tool outcome=error details=Unknown or inactive Sales caller: SYSTEM
+2026-12-02 23:35:43,760 | ERROR | smarterp.tools | DB error in get_employee
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/hr_support/hr/core.py", line 206, in wrapper
+    out: ToolOutput = fn(db, caller, args)
+                      ~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/hr_support/hr/tools/employees.py", line 38, in get_employee
+    row = get_employee_or_raise(db, a.employee_id)
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/hr_support/hr/core.py", line 239, in get_employee_or_raise
+    row = db.one("SELECT e.*, d.department_name FROM employees e "
+                 "LEFT JOIN departments d ON d.department_id = e.department_id "
+                 "WHERE e.employee_id = ?", (employee_id,))
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/hr_support/hr/db.py", line 47, in one
+    r = self.conn.execute(sql, tuple(params)).fetchone()
+        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: employees
+2026-12-02 23:35:43,923 | ERROR | smarterp.agent.knowledge_document | Tool 'retrieve_policy' raised an unexpected exception
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 424, in _execute
+    raw_response = tool_fn(validated_input)
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 212, in _boom
+    raise RuntimeError("boom sk-1234567890abcdefghij")
+RuntimeError: boom sk-1234567890abcdefghij
+2026-12-02 23:35:44,187 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,188 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-fail-policy
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,189 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,189 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 397, in _execute
+    tool_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<8 lines>...
+        audit_metadata={"component": "tool", "tool_name": tool_name},
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,190 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 474, in _execute
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=caller.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,190 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-fail-policy
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,229 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_received
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 344, in _fail_on_receive
+    raise AuditPersistenceError("disk full on request_received")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full on request_received
+2026-12-02 23:35:44,245 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 365, in _fail_terminal
+    raise AuditPersistenceError("disk full on request_completed")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full on request_completed
+2026-12-02 23:35:44,249 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_received
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:35:44,249 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event input_guardrail_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:35:44,250 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event agent_routed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:35:44,250 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_output_guardrail_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:35:44,250 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:35:44,447 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,448 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-agent-sec-1
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,449 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,449 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 397, in _execute
+    tool_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<8 lines>...
+        audit_metadata={"component": "tool", "tool_name": tool_name},
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,450 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 474, in _execute
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=caller.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:44,451 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-agent-sec-1
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:35:45,272 | INFO | smarterp | actor=SYSTEM department=procurement tool=search_products outcome=success details=
+2026-12-02 23:35:45,290 | INFO | smarterp | actor=SYSTEM department=inventory tool=get_stock_availability outcome=success details=
+2026-12-02 23:35:45,292 | INFO | smarterp | actor=SYSTEM department=hr tool=get_employee outcome=success details=
+2026-12-02 23:35:45,294 | ERROR | smarterp | Department operation failed: sales.not_a_tool
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+  File "/mnt/data/SmartERP_reorganized/SmartERP/services/sales_service.py", line 7, in invoke
+    if caller is None: raise ValueError(f'Unknown or inactive Sales caller: {employee_id}')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unknown or inactive Sales caller: SYSTEM
+2026-12-02 23:35:45,294 | INFO | smarterp | actor=SYSTEM department=sales tool=not_a_tool outcome=error details=Unknown or inactive Sales caller: SYSTEM
+2026-12-02 23:36:01,961 | ERROR | smarterp.agent.knowledge_document | Tool 'retrieve_policy' raised an unexpected exception
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 424, in _execute
+    raw_response = tool_fn(validated_input)
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 212, in _boom
+    raise RuntimeError("boom sk-1234567890abcdefghij")
+RuntimeError: boom sk-1234567890abcdefghij
+2026-12-02 23:36:02,323 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:02,324 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-fail-policy
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:02,324 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:02,325 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 397, in _execute
+    tool_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<8 lines>...
+        audit_metadata={"component": "tool", "tool_name": tool_name},
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:02,325 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 474, in _execute
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=caller.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:02,326 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-fail-policy
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 153, in _emit_audit_event
+    ev = self._audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 269, in log_event
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:02,580 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_received
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 344, in _fail_on_receive
+    raise AuditPersistenceError("disk full on request_received")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full on request_received
+2026-12-02 23:36:02,594 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 365, in _fail_terminal
+    raise AuditPersistenceError("disk full on request_completed")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full on request_completed
+2026-12-02 23:36:02,597 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_received
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:36:02,598 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event input_guardrail_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:36:02,598 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event agent_routed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:36:02,598 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_output_guardrail_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:36:02,599 | ERROR | smarterp.orchestrator | Orchestrator audit_sink failed for event request_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/shared/agent_support/agents/orchestrator.py", line 84, in _emit
+    ev = self.audit_sink.log_event(
+        correlation_id=correlation_id,
+    ...<13 lines>...
+        outputs=outputs,
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_full_audit_trace.py", line 379, in _fail_all
+    raise AuditPersistenceError("transient write failure")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: transient write failure
+2026-12-02 23:36:03,009 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:03,010 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-agent-sec-1
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:03,010 | ERROR | smarterp.agent.knowledge_document | Failed to persist agent_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 322, in _execute
+    agent_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<11 lines>...
+        },
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:03,011 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_started
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 397, in _execute
+    tool_started_id = self._emit_audit_event(
+        correlation_id=caller.correlation_id,
+    ...<8 lines>...
+        audit_metadata={"component": "tool", "tool_name": tool_name},
+    )
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:03,012 | ERROR | smarterp.agent.knowledge_document | Failed to persist tool_execution_completed
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 474, in _execute
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=caller.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:03,012 | ERROR | smarterp.agent.knowledge_document | Persistent audit sink failed for correlation_id=corr-agent-sec-1
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 204, in _emit_guardrail_audit
+    self._emit_audit_event(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=result.correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<18 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_3/knowledge_agent.py", line 171, in _emit_audit_event
+    self._audit_sink.log(
+    ~~~~~~~~~~~~~~~~~~~~^
+        correlation_id=correlation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        audit_metadata=meta,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/data/SmartERP_reorganized/SmartERP/Knowledge_Document/abdelrahman/milestone_4/tests/test_sqlite_audit_sink.py", line 190, in log
+    raise AuditPersistenceError("disk full")
+abdelrahman.milestone_4.sqlite_audit_sink.AuditPersistenceError: disk full
+2026-12-02 23:36:04,143 | INFO | smarterp | actor=SYSTEM department=procurement tool=search_products outcome=success details=
+2026-12-02 23:36:04,161 | INFO | smarterp | actor=SYSTEM department=inventory tool=get_stock_availability outcome=success details=
+2026-12-02 23:36:04,163 | INFO | smarterp | actor=SYSTEM department=hr tool=get_employee outcome=success details=
+2026-12-02 23:36:04,165 | ERROR | smarterp | Department operation failed: sales.not_a_tool
+Traceback (most recent call last):
+  File "/mnt/data/SmartERP_reorganized/SmartERP/orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+  File "/mnt/data/SmartERP_reorganized/SmartERP/services/sales_service.py", line 7, in invoke
+    if caller is None: raise ValueError(f'Unknown or inactive Sales caller: {employee_id}')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unknown or inactive Sales caller: SYSTEM
+2026-12-02 23:36:04,166 | INFO | smarterp | actor=SYSTEM department=sales tool=not_a_tool outcome=error details=Unknown or inactive Sales caller: SYSTEM
+2026-12-03 02:10:24,762 | ERROR | smarterp | Natural-language orchestration failed
+Traceback (most recent call last):
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 216, in handle
+    client = self._get_client()
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 188, in _get_client
+    raise RuntimeError("GROQ_API_KEY is missing. Add your Groq API key to the root .env file, then restart SmartERP.")
+RuntimeError: GROQ_API_KEY is missing. Add your Groq API key to the root .env file, then restart SmartERP.
+2026-12-03 02:14:25,153 | INFO | smarterp | actor=EMP-001 department=hr tool=get_employee outcome=success details=
+2026-12-03 02:14:55,612 | INFO | smarterp | actor=EMP-001 department=hr tool=get_employee outcome=success details=
+2026-12-03 02:15:56,929 | ERROR | smarterp | Department operation failed: hr.get_employee
+Traceback (most recent call last):
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\services\hr_service.py", line 26, in invoke
+    raise PermissionError(
+PermissionError: Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 02:15:56,932 | INFO | smarterp | actor=EMP-001 department=hr tool=get_employee outcome=error details=Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 02:25:48,025 | INFO | smarterp | actor=EMP-005 department=hr tool=get_employee outcome=success details=
+2026-12-03 02:27:20,096 | ERROR | smarterp | Department operation failed: hr.update_employee
+Traceback (most recent call last):
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\services\hr_service.py", line 48, in invoke
+    raise RuntimeError(result.error.message if result.error else "HR tool failed")
+RuntimeError: employee_id: Field required
+2026-12-03 02:27:20,098 | INFO | smarterp | actor=EMP-005 department=hr tool=update_employee outcome=error details=employee_id: Field required
+2026-12-03 02:29:16,708 | ERROR | smarterp | Department operation failed: hr.get_employee
+Traceback (most recent call last):
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\services\hr_service.py", line 26, in invoke
+    raise PermissionError(
+PermissionError: Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 02:29:16,710 | INFO | smarterp | actor=Show me data of EMP-002 department=hr tool=get_employee outcome=error details=Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 02:36:44,737 | ERROR | smarterp | Department operation failed: hr.get_employee
+Traceback (most recent call last):
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\services\hr_service.py", line 26, in invoke
+    raise PermissionError(
+PermissionError: Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 02:36:44,740 | INFO | smarterp | actor=EMP-001 department=hr tool=get_employee outcome=error details=Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 02:42:41,793 | ERROR | smarterp | Natural-language orchestration failed
+Traceback (most recent call last):
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 223, in handle
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\.venv\Lib\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\.venv\Lib\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\.venv\Lib\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': "Tool call validation failed: tool call validation failed: parameters for tool generate_hr_report did not match schema: errors: [`/period`: '2026-11-01 to 2026-12-01' does not match pattern '^\\\\d{4}-(0[1-9]|1[0-2])$', `/period`: expected null, but got string]", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{"name": "generate_hr_report", "arguments": {\n  "department_id": "DPT-02",\n  "period": "2026-11-01 to 2026-12-01",\n  "report_type": "attendance"\n}}'}}
+2026-12-03 02:54:31,594 | INFO | smarterp | actor=EMP-005 department=hr tool=get_employee outcome=success details=
+2026-12-03 03:24:07,546 | ERROR | smarterp | Department operation failed: hr.get_employee
+Traceback (most recent call last):
+  File "c:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\orchestrator.py", line 168, in execute
+    result = service.invoke(request.tool, user=request.user, **request.arguments)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Hossam\Downloads\SmartERP_Reorganized_M3_M4_Dependencies\SmartERP\services\hr_service.py", line 26, in invoke
+    raise PermissionError(
+PermissionError: Access denied: employee records and HR reports are restricted to HR and admin users.
+2026-12-03 03:24:07,549 | INFO | smarterp | actor=EMP-001 department=hr tool=get_employee outcome=error details=Access denied: employee records and HR reports are restricted to HR and admin users.
