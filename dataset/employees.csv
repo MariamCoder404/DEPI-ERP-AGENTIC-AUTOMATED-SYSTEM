@@ -1,0 +1,26 @@
+employee_id,full_name,email,department_id,role,hire_date,active
+EMP-001,employee1,employee001@company.com,DPT-02,employee,2024-10-16,True
+EMP-002,Employee 002,employee002@company.com,DPT-02,employee,2023-04-25,True
+EMP-003,Employee 003,mployee003@company.com,DPT-03,employee,2023-01-26,True
+EMP-004,Employee 004,employee004@company.com,DPT-04,approver,2025-01-29,True
+EMP-005,Employee 005,employee005@company.com,DPT-05,manager,2023-10-09,True
+EMP-006,Employee 006,employee006@company.com,DPT-06,employee,2023-09-08,True
+EMP-007,Employee 007,employee007@company.com,DPT-01,approver,2023-08-17,True
+EMP-008,Employee 008,employee008@company.com,DPT-02,employee,2023-05-23,True
+EMP-009,Employee 009,employee009@company.com,DPT-03,employee,2025-01-24,True
+EMP-010,Employee 010,employee010@company.com,DPT-04,manager,2023-04-15,True
+EMP-011,Employee 011,employee011@company.com,DPT-05,employee,2024-11-23,True
+EMP-012,Employee 012,employee012@company.com,DPT-06,employee,2025-01-28,True
+EMP-013,Employee 013,employee013@company.com,DPT-01,employee,2024-07-12,True
+EMP-014,Employee 014,employee014@company.com,DPT-02,approver,2023-03-31,True
+EMP-015,Employee 015,employee015@company.com,DPT-03,manager,2024-08-27,True
+EMP-016,Employee 016,employee016@company.com,DPT-04,employee,2024-03-08,True
+EMP-017,Employee 017,employee017@company.com,DPT-05,employee,2023-02-02,True
+EMP-018,Employee 018,employee018@company.com,DPT-06,employee,2023-01-31,True
+EMP-019,Employee 019,employee019@company.com,DPT-01,employee,2023-04-06,True
+EMP-020,Employee 020,employee020@company.com,DPT-02,manager,2023-08-12,True
+EMP-021,Employee 021,employee021@company.com,DPT-03,approver,2023-08-27,True
+EMP-022,Employee 022,employee022@company.com,DPT-04,employee,2024-06-01,True
+EMP-023,Employee 023,employee023@company.com,DPT-05,employee,2024-09-08,True
+EMP-024,Employee 024,employee024@company.com,DPT-06,employee,2023-01-28,True
+EMP-025,Employee 025,employee025@company.com,DPT-01,manager,2024-07-28,True

@@ -1,0 +1,227 @@
+event_id,correlation_id,actor,agent,tool,action,timestamp,outcome
+EVT-001,corr-001,system,Procurement Agent,create_purchase_order,pending_approval,2026-10-31,pending
+EVT-002,corr-002,system,Procurement Agent,create_purchase_order,draft,2026-10-23,pending
+EVT-003,corr-003,EMP-025,Procurement Agent,create_purchase_order,received,2026-10-14,success
+EVT-004,corr-004,system,Procurement Agent,create_purchase_order,rejected,2026-10-03,pending
+EVT-005,corr-005,EMP-025,Procurement Agent,create_purchase_order,received,2026-10-27,success
+EVT-006,corr-006,system,Procurement Agent,create_purchase_order,pending_approval,2026-10-07,pending
+EVT-007,corr-007,EMP-015,Procurement Agent,create_purchase_order,approved,2026-10-05,success
+EVT-008,corr-008,system,Procurement Agent,create_purchase_order,pending_approval,2026-10-11,pending
+EVT-009,corr-009,EMP-015,Procurement Agent,create_purchase_order,received,2026-10-15,success
+EVT-010,corr-010,system,Procurement Agent,create_purchase_order,rejected,2026-10-04,pending
+EVT-011,corr-011,EMP-010,Procurement Agent,create_purchase_order,approved,2026-10-15,success
+EVT-012,corr-012,system,Procurement Agent,create_purchase_order,rejected,2026-10-04,pending
+EVT-013,corr-013,system,Procurement Agent,create_purchase_order,pending_approval,2026-10-20,pending
+EVT-014,corr-014,system,Procurement Agent,create_purchase_order,pending_approval,2026-10-08,pending
+EVT-015,corr-015,EMP-020,Procurement Agent,create_purchase_order,received,2026-10-10,success
+EVT-016,corr-016,system,Procurement Agent,create_purchase_order,rejected,2026-10-24,pending
+EVT-017,corr-017,EMP-015,Procurement Agent,create_purchase_order,approved,2026-10-16,success
+EVT-018,corr-018,system,Procurement Agent,create_purchase_order,pending_approval,2026-10-11,pending
+EVT-019,corr-019,system,Procurement Agent,create_purchase_order,rejected,2026-10-18,pending
+EVT-020,corr-020,system,Procurement Agent,create_purchase_order,rejected,2026-10-15,pending
+EVT-021,corr-021,EMP-010,Procurement Agent,create_purchase_order,received,2026-10-28,success
+EVT-022,corr-022,system,Procurement Agent,create_purchase_order,draft,2026-10-17,pending
+EVT-023,corr-023,system,Procurement Agent,create_purchase_order,rejected,2026-10-24,pending
+EVT-024,corr-024,system,Procurement Agent,create_purchase_order,draft,2026-10-23,pending
+EVT-025,corr-025,EMP-025,Procurement Agent,create_purchase_order,approved,2026-10-21,success
+EVT-026,corr-026,system,Procurement Agent,create_purchase_order,rejected,2026-10-08,pending
+EVT-027,corr-027,EMP-025,Procurement Agent,create_purchase_order,received,2026-10-22,success
+EVT-028,corr-028,system,Procurement Agent,create_purchase_order,draft,2026-10-29,pending
+EVT-029,corr-029,system,Procurement Agent,create_purchase_order,draft,2026-10-22,pending
+EVT-030,corr-030,EMP-005,Procurement Agent,create_purchase_order,approved,2026-10-30,success
+EVT-031,corr-c10e35322ed3,system,Procurement Agent,create_supplier,Created supplier SUP-001,2026-11-12T14:56:26.601882+00:00,success
+EVT-032,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T13:02:44,success
+EVT-033,corr-4e5202fa,EMP-001,Sales Agent,not_a_tool,ERR_NOT_FOUND,2026-11-16T13:02:44,failed
+EVT-034,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T13:03:02,success
+EVT-035,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T13:03:12,success
+EVT-036,corr-0ca6e777,EMP-025,Analytics Agent,calculate_revenue_metrics,executed,2026-11-16T13:03:12,success
+EVT-037,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T13:03:19,success
+EVT-038,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T13:03:28,success
+EVT-039,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T14:08:30,success
+EVT-040,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T14:10:00,success
+EVT-041,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T14:10:22,success
+EVT-042,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T14:10:32,success
+EVT-043,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T14:10:57,success
+EVT-044,integration,EMP-001,Employee Management Agent,get_employee,{},2026-11-16T14:11:17,success
+EVT-045,integration,EMP-011,Employee Management Agent,get_employee,{},2026-12-02T21:31:04,success
+EVT-046,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-02T21:31:13,success
+EVT-047,integration,EMP-011,Employee Management Agent,get_employee,{},2026-12-02T21:32:15,success
+EVT-048,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-02T21:32:15,success
+EVT-049,integration,EMP-011,Employee Management Agent,get_employee,{},2026-12-02T21:49:57,success
+EVT-050,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-02T21:49:57,success
+EVT-051,integration,EMP-011,Employee Management Agent,get_employee,{},2026-12-02T21:57:38,success
+EVT-052,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-02T21:57:38,success
+EVT-053,integration,EMP-011,Employee Management Agent,get_employee,{},2026-12-02T23:35:45,success
+EVT-054,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-02T23:35:45,success
+EVT-055,integration,EMP-011,Employee Management Agent,get_employee,{},2026-12-02T23:36:04,success
+EVT-056,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-02T23:36:04,success
+EVT-057,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:40:23,denied
+EVT-058,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:40:23,denied
+EVT-059,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:40:23,success
+EVT-060,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:40:23,success
+EVT-061,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:40:23,success
+EVT-062,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:42:27,denied
+EVT-063,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:42:27,denied
+EVT-064,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:42:27,success
+EVT-065,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:42:27,success
+EVT-066,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:42:27,success
+EVT-067,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:43:14,denied
+EVT-068,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:43:14,denied
+EVT-069,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:43:14,success
+EVT-070,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:43:14,success
+EVT-071,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:43:14,success
+EVT-072,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-03T22:43:32,success
+EVT-073,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:44:42,denied
+EVT-074,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:44:42,denied
+EVT-075,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:44:42,success
+EVT-076,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:44:42,success
+EVT-077,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:44:42,success
+EVT-078,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-03T22:44:58,success
+EVT-079,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee001@company.com""} -> CONFLICT",2026-12-03T22:45:02,error
+EVT-080,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-003"", ""email"": ""mployee003@company.com""}",2026-12-03T22:45:02,success
+EVT-081,integration,EMP-005,Employee Management Agent,assign_department,"{""employee_id"": ""EMP-003"", ""department_id"": ""DPT-99""} -> NOT_FOUND",2026-12-03T22:45:02,error
+EVT-082,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-03T22:46:11,success
+EVT-083,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee001@company.com""} -> CONFLICT",2026-12-03T22:46:11,error
+EVT-084,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:46:11,denied
+EVT-085,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:46:11,denied
+EVT-086,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:46:11,success
+EVT-087,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:46:11,success
+EVT-088,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:46:11,success
+EVT-089,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-03T22:47:15,success
+EVT-090,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee001@company.com""} -> CONFLICT",2026-12-03T22:47:15,error
+EVT-091,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:47:15,denied
+EVT-092,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:47:15,denied
+EVT-093,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:47:15,success
+EVT-094,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:47:15,success
+EVT-095,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:47:15,success
+EVT-096,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-004"", ""role"": ""admin""} -> VALIDATION_ERROR",2026-12-03T22:47:21,error
+EVT-097,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee001@company.com""} -> CONFLICT",2026-12-03T22:47:21,error
+EVT-098,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""not-an-email""} -> VALIDATION_ERROR",2026-12-03T22:47:21,error
+EVT-099,integration,EMP-005,Employee Management Agent,assign_department,"{""employee_id"": ""EMP-003"", ""department_id"": ""DPT-06""}",2026-12-03T22:47:21,success
+EVT-100,integration,EMP-020,Employee Management Agent,get_purchase_order_status,"{""status"": ""pending_approval""}",2026-12-03T22:47:21,success
+EVT-101,integration,EMP-020,Employee Management Agent,get_purchase_order_status,"{""supplier_id"": ""SUP-005""}",2026-12-03T22:47:21,success
+EVT-102,integration,EMP-020,Employee Management Agent,get_purchase_order_status,"{""po_id"": ""PO-006""}",2026-12-03T22:47:21,success
+EVT-103,integration,EMP-001,Employee Management Agent,get_employee,"{""department_id"": ""DPT-01""} -> PERMISSION_DENIED",2026-12-03T22:47:21,denied
+EVT-104,integration,EMP-001,Employee Management Agent,update_order_status,"{""po_id"": ""PO-006"", ""new_status"": ""approved""} -> PERMISSION_DENIED",2026-12-03T22:47:21,denied
+EVT-105,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-03T22:48:58,success
+EVT-106,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee001@company.com""} -> CONFLICT",2026-12-03T22:48:58,error
+EVT-107,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:48:58,denied
+EVT-108,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:48:58,denied
+EVT-109,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:48:58,success
+EVT-110,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:48:58,success
+EVT-111,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:48:59,success
+EVT-112,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-03T22:49:37,success
+EVT-113,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee001@company.com""} -> CONFLICT",2026-12-03T22:49:37,error
+EVT-114,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-005""} -> PERMISSION_DENIED",2026-12-03T22:49:37,denied
+EVT-115,integration,EMP-011,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-017"", ""full_name"": ""Unauthorized""} -> PERMISSION_DENIED",2026-12-03T22:49:37,denied
+EVT-116,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-011""}",2026-12-03T22:49:37,success
+EVT-117,integration,SYSTEM,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-03T22:49:37,success
+EVT-118,integration,EMP-001,Employee Management Agent,get_employee,{},2026-12-03T22:49:37,success
+EVT-119,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-003""}",2026-12-04T01:06:19,success
+EVT-120,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-003""}",2026-12-04T01:07:35,success
+EVT-121,integration,EMP-011,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-003""} -> PERMISSION_DENIED",2026-12-04T01:24:38,denied
+EVT-122,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-003"", ""full_name"": ""Sara Ali""}",2026-12-04T01:29:07,success
+EVT-123,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-003"", ""email"": ""mployee003@company.com""}",2026-12-04T01:59:03,success
+EVT-124,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-003""}",2026-12-04T02:07:55,success
+EVT-125,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-003"", ""full_name"": ""Employee 003""}",2026-12-04T02:08:34,success
+EVT-126,integration,EMP-005,Employee Management Agent,assign_department,"{""employee_id"": ""EMP-003"", ""department_id"": ""DPT-05""}",2026-12-04T02:29:57,success
+EVT-127,integration,EMP-005,Employee Management Agent,assign_department,"{""employee_id"": ""EMP-003"", ""department_id"": ""DPT-03""}",2026-12-04T02:32:43,success
+EVT-128,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-04T13:33:40,success
+EVT-129,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""full_name"": ""Ahmed Hassan""}",2026-12-04T13:34:04,success
+EVT-130,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""email"": ""hossakr16108@gmail.com""}",2026-12-04T13:54:32,success
+EVT-131,integration,EMP-005,Employee Management Agent,assign_department,"{""employee_id"": ""EMP-001"", ""department_id"": ""DPT-02""}",2026-12-04T13:54:50,success
+EVT-132,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""full_name"": ""Hossam Sakr""}",2026-12-04T13:55:19,success
+EVT-133,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-04T14:02:32,success
+EVT-134,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-04T14:20:00,success
+EVT-135,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-05""}",2026-12-04T14:20:43,success
+EVT-136,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""department_id"": ""DPT-01""}",2026-12-04T14:21:15,success
+EVT-137,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-003""}",2026-12-04T14:22:01,success
+EVT-138,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-004"", ""role"": ""approver""}",2026-12-04T14:22:56,success
+EVT-139,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-004"", ""role"": ""admin""} -> VALIDATION_ERROR",2026-12-04T14:23:37,error
+EVT-140,integration,EMP-005,Employee Management Agent,assign_department,"{""employee_id"": ""EMP-003"", ""department_id"": ""DPT-99""} -> NOT_FOUND",2026-12-04T14:25:15,error
+EVT-141,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""performance""}",2026-12-04T14:25:41,success
+EVT-142,integration,EMP-010,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-004""}",2026-12-04T14:35:36,success
+EVT-143,integration,EMP-010,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-003""} -> PERMISSION_DENIED",2026-12-04T14:35:57,denied
+EVT-144,integration,EMP-010,Employee Management Agent,get_payroll_summary,"{""department_id"": ""DPT-04""}",2026-12-04T14:36:14,success
+EVT-145,integration,EMP-010,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-004""} -> PERMISSION_DENIED",2026-12-04T14:36:37,denied
+EVT-146,integration,EMP-010,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-010""}",2026-12-04T14:36:52,success
+EVT-147,integration,EMP-010,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""} -> PERMISSION_DENIED",2026-12-04T14:37:32,denied
+EVT-148,integration,EMP-010,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-04T14:37:45,success
+EVT-149,integration,EMP-010,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-004"", ""full_name"": ""Test User""} -> PERMISSION_DENIED",2026-12-04T14:39:05,denied
+EVT-150,integration,EMP-010,Employee Management Agent,update_order_status,"{""po_id"": ""PO-002"", ""new_status"": ""pending_approval""} -> PERMISSION_DENIED",2026-12-04T14:39:23,denied
+EVT-151,integration,EMP-010,Employee Management Agent,update_order_status,"{""po_id"": ""PO-008"", ""new_status"": ""approved""}",2026-12-04T14:39:56,success
+EVT-152,integration,EMP-010,Employee Management Agent,get_payroll_summary,"{""department_id"": null, ""employee_id"": null, ""period"": null}",2026-12-04T14:47:26,success
+EVT-153,integration,EMP-010,Employee Management Agent,get_payroll_summary,"{""department_id"": null, ""employee_id"": null, ""period"": null}",2026-12-04T14:50:31,success
+EVT-154,integration,EMP-020,Employee Management Agent,update_order_status,"{""po_id"": ""PO-024"", ""new_status"": ""pending_approval""}",2026-12-04T17:57:07,success
+EVT-155,integration,EMP-020,Employee Management Agent,update_order_status,"{""po_id"": ""PO-013"", ""new_status"": ""approved""}",2026-12-04T18:22:01,success
+EVT-156,integration,EMP-020,Employee Management Agent,get_supplier,"{""supplier_id"": ""SUP-002""}",2026-12-04T18:22:29,success
+EVT-157,integration,EMP-020,Employee Management Agent,get_supplier,"{""supplier_id"": ""SUP-003""}",2026-12-04T18:22:30,success
+EVT-158,integration,EMP-020,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-002""} -> PERMISSION_DENIED",2026-12-04T18:25:24,denied
+EVT-159,integration,EMP-015,Employee Management Agent,get_purchase_order_status,"{""supplier_id"": ""SUP-007""}",2026-12-04T18:30:25,success
+EVT-160,integration,EMP-015,Employee Management Agent,get_supplier,"{""supplier_id"": ""SUP-001""}",2026-12-04T18:31:54,success
+EVT-161,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-05""}",2026-12-10T21:57:01,success
+EVT-162,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""}",2026-12-10T21:57:14,success
+EVT-163,integration,EMP-014,Employee Management Agent,get_purchase_order_status,"{""status"": ""pending_approval""}",2026-12-10T22:04:56,success
+EVT-164,integration,EMP-014,Employee Management Agent,update_order_status,"{""po_id"": ""PO-006"", ""new_status"": ""approved""}",2026-12-10T22:07:14,success
+EVT-165,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""performance""}",2026-12-10T22:17:04,success
+EVT-166,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-001""}",2026-12-10T22:19:32,success
+EVT-167,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""sara.ali@company.com""}",2026-12-10T23:04:38,success
+EVT-168,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-001""}",2026-12-11T21:24:57,success
+EVT-169,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-11T21:25:31,success
+EVT-170,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-11T21:45:52,success
+EVT-171,integration,EMP-005,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""}",2026-12-11T21:46:40,success
+EVT-172,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-001""}",2026-12-11T21:46:59,success
+EVT-173,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-11T21:49:41,success
+EVT-174,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-11T21:50:06,success
+EVT-175,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""}",2026-12-11T21:52:29,success
+EVT-176,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""}",2026-12-11T21:52:42,success
+EVT-177,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""}",2026-12-11T21:53:09,success
+EVT-178,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""department_id"": ""DPT-05""}",2026-12-11T21:54:32,success
+EVT-179,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""department_id"": ""DPT-05"", ""report_type"": ""headcount""}",2026-12-11T21:55:07,success
+EVT-180,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-11T22:04:26,success
+EVT-181,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""full_name"": ""employee1""}",2026-12-11T22:04:47,success
+EVT-182,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-11T22:06:35,success
+EVT-183,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""full_name"": ""Hlsjnfos""}",2026-12-11T22:06:55,success
+EVT-184,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-11T22:07:12,success
+EVT-185,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""full_name"": ""employee1""}",2026-12-11T22:07:34,success
+EVT-186,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""email"": ""dfefoi@company.com""}",2026-12-11T22:10:37,success
+EVT-187,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""email"": ""employee001@company.com""}",2026-12-11T22:11:26,success
+EVT-188,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""email"": ""employee045@company.com""}",2026-12-11T22:11:50,success
+EVT-189,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-001"", ""email"": ""employee001@company.com""}",2026-12-11T22:11:55,success
+EVT-190,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-001""}",2026-12-11T23:07:08,success
+EVT-191,integration,EMP-001,Employee Management Agent,get_employee,"{""department_id"": null, ""employee_id"": null}",2026-12-12T00:15:55,success
+EVT-192,integration,EMP-001,Employee Management Agent,get_payroll_summary,"{""period"": null}",2026-12-12T00:16:11,success
+EVT-193,integration,EMP-001,Employee Management Agent,get_payroll_summary,"{""period"": null}",2026-12-12T00:16:21,success
+EVT-194,integration,EMP-001,Employee Management Agent,get_payroll_summary,"{""period"": null}",2026-12-12T00:16:57,success
+EVT-195,integration,EMP-001,Employee Management Agent,get_payroll_summary,"{""employee_id"": null, ""period"": ""2026-10""}",2026-12-12T00:18:09,success
+EVT-196,integration,EMP-001,Employee Management Agent,get_employee,"{""department_id"": null, ""employee_id"": null}",2026-12-12T00:20:40,success
+EVT-197,integration,EMP-001,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-002""} -> PERMISSION_DENIED",2026-12-12T00:21:53,denied
+EVT-198,integration,EMP-001,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""} -> PERMISSION_DENIED",2026-12-12T00:22:10,denied
+EVT-199,integration,EMP-001,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""sdfksp@gmail.com""} -> PERMISSION_DENIED",2026-12-12T00:23:13,denied
+EVT-200,integration,EMP-007,Employee Management Agent,get_purchase_order_status,"{""status"": ""pending_approval""}",2026-12-12T00:23:51,success
+EVT-201,integration,EMP-007,Employee Management Agent,get_purchase_order_status,"{""po_id"": ""PO-006""}",2026-12-12T00:24:00,success
+EVT-202,integration,EMP-007,Employee Management Agent,update_order_status,"{""po_id"": ""PO-006"", ""new_status"": ""approved""} -> CONFLICT",2026-12-12T00:24:19,error
+EVT-203,integration,EMP-007,Employee Management Agent,update_order_status,"{""po_id"": ""PO-018"", ""new_status"": ""rejected"", ""reason"": ""over budget""}",2026-12-12T00:24:27,success
+EVT-204,integration,EMP-007,Employee Management Agent,update_order_status,"{""po_id"": ""PO-001"", ""new_status"": ""approved""} -> PERMISSION_DENIED",2026-12-12T00:40:01,denied
+EVT-205,integration,EMP-007,Employee Management Agent,update_order_status,"{""po_id"": ""PO-003"", ""new_status"": ""approved""} -> INVALID_STATE",2026-12-12T00:42:47,error
+EVT-206,integration,EMP-007,Employee Management Agent,get_employee,"{""department_id"": ""DPT-04""} -> PERMISSION_DENIED",2026-12-12T00:44:31,denied
+EVT-207,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""}",2026-12-12T01:02:54,success
+EVT-208,integration,EMP-005,Employee Management Agent,get_payroll_summary,"{""employee_id"": ""EMP-001""}",2026-12-12T01:03:09,success
+EVT-209,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-12T01:03:15,success
+EVT-210,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-12T01:32:47,success
+EVT-211,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-12T01:34:17,success
+EVT-212,integration,EMP-005,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-12T01:57:34,success
+EVT-213,integration,EMP-025,Employee Management Agent,get_employee,"{""department_id"": ""DPT-01""}",2026-12-12T01:59:16,success
+EVT-214,integration,EMP-025,Employee Management Agent,get_payroll_summary,"{""department_id"": ""DPT-01""}",2026-12-12T01:59:28,success
+EVT-215,integration,EMP-025,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-12T02:00:07,success
+EVT-216,integration,EMP-025,Employee Management Agent,generate_hr_report,"{""report_type"": ""headcount""}",2026-12-12T02:05:34,success
+EVT-217,corr-7a79d75f,EMP-025,Analytics Agent,calculate_revenue_metrics,executed,2026-12-12T02:06:03,success
+EVT-218,integration,EMP-025,Employee Management Agent,get_employee,"{""department_id"": ""DPT-01""}",2026-12-12T02:38:49,success
+EVT-219,integration,EMP-025,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""} -> PERMISSION_DENIED",2026-12-12T02:53:03,denied
+EVT-220,integration,EMP-020,Employee Management Agent,generate_hr_report,"{""report_type"": ""payroll""} -> PERMISSION_DENIED",2026-12-12T02:54:58,denied
+EVT-221,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""full_name"": ""Sara and email to sara@company.com""} -> VALIDATION_ERROR",2026-12-12T02:57:12,error
+EVT-222,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""full_name"": ""Sara and email to sara@company.com""} -> VALIDATION_ERROR",2026-12-12T02:57:24,error
+EVT-223,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""full_name"": ""Sara + email to sara@company.com""} -> VALIDATION_ERROR",2026-12-12T02:57:38,error
+EVT-224,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""sara@company.com""}",2026-12-12T02:57:59,success
+EVT-225,integration,EMP-005,Employee Management Agent,get_employee,"{""employee_id"": ""EMP-002""}",2026-12-12T02:58:21,success
+EVT-226,integration,EMP-005,Employee Management Agent,update_employee,"{""employee_id"": ""EMP-002"", ""email"": ""employee002@company.com""}",2026-12-12T02:58:42,success

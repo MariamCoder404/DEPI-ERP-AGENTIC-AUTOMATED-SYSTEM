@@ -1,0 +1,9 @@
+contract_id,supplier_id,title,clause,effective_date,expiry_date,access_scope
+CTR-001,SUP-001,Supply Agreement 001,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-002,SUP-002,Supply Agreement 002,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-003,SUP-003,Supply Agreement 003,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-004,SUP-004,Supply Agreement 004,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-005,SUP-005,Supply Agreement 005,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-006,SUP-006,Supply Agreement 006,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-007,SUP-007,Supply Agreement 007,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"
+CTR-008,SUP-008,Supply Agreement 008,Payment terms: 30 days after invoice. Late delivery penalty: 1 percent per week. Minimum order quantity applies per product.,2026-01-01,2027-12-31,"procurement,finance,manager"

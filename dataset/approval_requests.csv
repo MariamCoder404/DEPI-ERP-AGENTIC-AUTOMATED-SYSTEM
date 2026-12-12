@@ -1,0 +1,7 @@
+approval_request_id,action_type,related_id,requested_by,status,payload_version,created_at
+APR-001,create_purchase_order,PO-001,EMP-007,pending,v1,2026-10-31
+APR-002,create_purchase_order,PO-006,EMP-023,approved,v1,2026-10-07
+APR-003,create_purchase_order,PO-008,EMP-016,approved,v1,2026-10-11
+APR-004,create_purchase_order,PO-013,EMP-019,approved,v1,2026-10-20
+APR-005,create_purchase_order,PO-014,EMP-022,pending,v1,2026-10-08
+APR-006,create_purchase_order,PO-018,EMP-009,rejected,v1,2026-10-11
