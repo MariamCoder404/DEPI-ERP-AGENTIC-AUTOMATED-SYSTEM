@@ -1,4 +1,4 @@
-# 🧠 SmartERP
+#  SmartERP
 
 **Talk to your ERP like you'd talk to a colleague.**
 
@@ -9,7 +9,7 @@ SmartERP is an AI-powered assistant that connects five business departments behi
 
 ---
 
-## ✨ Highlights
+##  Highlights
 
 - **One assistant, five departments**: Procurement, Inventory, HR, Sales, and Knowledge & Documents.
 - **Natural language in, real actions out**: an LLM (Groq) chooses tools; deterministic Python executes them.
@@ -21,7 +21,7 @@ SmartERP is an AI-powered assistant that connects five business departments behi
 
 ---
 
-## 🏗️ How it works
+##  How it works
 
 ```
 You ──► Guardrails ──► Identity check ──► Fast-route (regex) ──┐
@@ -36,7 +36,7 @@ You ──► Guardrails ──► Identity check ──► Fast-route (regex) �
 
 ---
 
-## 🏢 Departments
+##  Departments
 
 | Department | What it does |
 |---|---|
@@ -48,7 +48,7 @@ You ──► Guardrails ──► Identity check ──► Fast-route (regex) �
 
 ---
 
-## 🚀 Quick start
+##  Quick start
 
 **1. Install**
 
@@ -95,7 +95,7 @@ python -m gui.server               # → http://127.0.0.1:8000
 
 ---
 
-## 🔐 Who can do what
+##  Who can do what
 
 | Role | Typical access |
 |---|---|
@@ -107,7 +107,7 @@ Blocked requests get a clear **Access denied** message rather than a silent fail
 
 ---
 
-## 🧑‍💻 Use it from code
+##  Use it from code
 
 ```python
 from shared.schemas import ToolRequest, UserContext
@@ -127,7 +127,7 @@ print(result.data)
 
 ---
 
-## 📁 Project structure
+##  Project structure
 
 ```
 SmartERP/
@@ -144,7 +144,7 @@ SmartERP/
 
 ---
 
-## 🧪 Tests
+##  Tests
 
 ```bash
 python -m pytest tests Procurement/tests Inventory/tests HR/tests Sales/test_main.py \
@@ -156,7 +156,7 @@ No API key or network needed for the test suite.
 
 ---
 
-## ⚠️ Prototype notes
+##  Prototype notes
 
 - **Demo login only**: employee ID plus email is not production authentication. Don't expose this to a network or real users without a proper identity layer.
 - **CSV storage**: great for a prototype, not safe for multiple concurrent users. Use a real database before scaling.
@@ -165,7 +165,7 @@ No API key or network needed for the test suite.
 
 ---
 
-## 🛠️ Built with
+##  Built with
 
 Python · Pydantic · pandas · Groq (LLM tool calling) · FastAPI · pytest
 
