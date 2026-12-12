@@ -1,1 +1,0 @@
-"""Sales department tools."""
