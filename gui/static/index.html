@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SmartERP · Workspace</title>
+<link rel="stylesheet" href="/static/app.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236366f1'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='sans-serif' font-weight='700' fill='white'>S</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════════════════════════ TOASTS ══════════════════════════════ -->
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- ══════════════════════════════ SIGN IN ═════════════════════════════ -->
+<section id="screen-signin" class="signin">
+  <div class="signin__brand">
+    <div class="brand-mark">
+      <span class="brand-mark__glyph">S</span>
+      <span class="brand-mark__text">SmartERP</span>
+    </div>
+
+    <h1 class="signin__headline">One workspace.<br /><em>Every department.</em></h1>
+    <p class="signin__sub">
+      A multi-agent ERP assistant. Sign in with your employee record and the
+      orchestrator routes your request to the right domain agent — under your
+      role's permissions.
+    </p>
+
+    <ul class="feature-list">
+      <li><span class="dot dot--indigo"></span> Master Orchestrator plans &amp; calls tools across departments</li>
+      <li><span class="dot dot--emerald"></span> Identity reloaded from <code>employees.csv</code> on every request</li>
+      <li><span class="dot dot--amber"></span> RBAC, segregation of duties &amp; prompt-injection guardrails</li>
+      <li><span class="dot dot--rose"></span> Deterministic fallback when the LLM is unreachable</li>
+    </ul>
+
+    <div class="signin__meta">
+      <span id="meta-tools" class="meta-pill">— tools</span>
+      <span id="meta-model" class="meta-pill">— model</span>
+      <span id="meta-llm" class="meta-pill">— llm</span>
+    </div>
+  </div>
+
+  <div class="signin__panel">
+    <form id="signin-form" class="card signin__card" autocomplete="off" novalidate>
+      <div class="signin__head">
+        <h2>Sign in</h2>
+        <p>You must be an <strong>active worker</strong> in the project dataset.</p>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Employee ID</span>
+        <input id="in-emp" name="employee_id" class="field__input" placeholder="EMP-005"
+               spellcheck="false" autocapitalize="characters" required />
+        <span class="field__hint">Format EMP-###</span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Company email</span>
+        <input id="in-email" name="email" type="email" class="field__input"
+               placeholder="employee005@company.com" spellcheck="false" required />
+        <span class="field__hint">Must match the record on file</span>
+      </label>
+
+      <div id="signin-error" class="alert alert--error" hidden role="alert"></div>
+
+      <button id="signin-submit" class="btn btn--primary btn--block" type="submit">
+        <span class="btn__label">Enter workspace</span>
+        <span class="btn__spinner" hidden></span>
+      </button>
+
+      <div class="divider"><span>or pick a demo role</span></div>
+      <div id="demo-accounts" class="demo-grid">
+        <div class="skeleton-chip"></div><div class="skeleton-chip"></div>
+        <div class="skeleton-chip"></div><div class="skeleton-chip"></div>
+      </div>
+
+      <p class="signin__note">
+        Prototype identity check — employee ID + company email against the local
+        dataset. Not production SSO.
+      </p>
+    </form>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════ WORKSPACE ═══════════════════════════ -->
+<section id="screen-workspace" class="workspace" hidden>
+
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="icon-btn" id="btn-sidebar" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
+      <div class="brand-mark brand-mark--sm">
+        <span class="brand-mark__glyph">S</span>
+        <span class="brand-mark__text">SmartERP</span>
+      </div>
+      <span class="topbar__divider"></span>
+      <div class="badge badge--role" id="badge-role" title="Your verified role">
+        <span class="badge__dot"></span><span id="badge-role-text">—</span>
+      </div>
+      <div class="badge badge--dept" id="badge-dept" title="Your verified department">
+        <span id="badge-dept-text">—</span>
+      </div>
+      <div class="badge badge--agent" id="badge-agent" title="Agent that will handle your request">
+        <span class="badge__pulse"></span><span id="badge-agent-text">Master Orchestrator</span>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <span class="pill pill--llm" id="pill-llm" title="Planner status">
+        <span class="pill__dot"></span><span id="pill-llm-text">checking…</span>
+      </span>
+      <span class="pill pill--scope" id="pill-scope" title="Data visibility scope">—</span>
+      <button class="btn btn--ghost" id="btn-reset" title="Clear this conversation">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Reset
+      </button>
+      <button class="btn btn--outline" id="btn-logout">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+
+    <!-- ─────────────── SIDEBAR ─────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="user-card">
+        <div class="avatar" id="user-avatar">?</div>
+        <div class="user-card__body">
+          <div class="user-card__name" id="user-name">—</div>
+          <div class="user-card__id" id="user-id">—</div>
+        </div>
+        <span class="status-dot" title="Signed in"></span>
+      </div>
+
+      <div class="scope-note" id="scope-note">
+        <span class="scope-note__icon">◈</span>
+        <span id="scope-note-text">—</span>
+      </div>
+
+      <nav class="side-nav">
+        <button class="side-nav__btn is-active" data-view="chat">
+          <span class="side-nav__ico">💬</span> Chat workspace
+        </button>
+        <button class="side-nav__btn" data-view="analytics">
+          <span class="side-nav__ico">📊</span> Analytics
+        </button>
+      </nav>
+
+      <div class="side-section">
+        <h4 class="side-section__title">You can ask for</h4>
+        <ul class="cap-list cap-list--allow" id="cap-allowed"></ul>
+      </div>
+
+      <div class="side-section">
+        <h4 class="side-section__title side-section__title--deny">Restricted for you</h4>
+        <ul class="cap-list cap-list--deny" id="cap-restricted"></ul>
+      </div>
+
+      <div class="side-section">
+        <h4 class="side-section__title">Agents in reach</h4>
+        <ul class="agent-list" id="agent-list"></ul>
+      </div>
+
+      <div class="side-foot">
+        <span>Prototype build · CSV dataset</span>
+        <span id="foot-tools">—</span>
+      </div>
+    </aside>
+
+    <!-- ─────────────── MAIN ─────────────── -->
+    <main class="main">
+
+      <!-- ═══════ CHAT VIEW ═══════ -->
+      <div class="view view--chat" id="view-chat">
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-inner" id="chat-thread">
+
+            <div class="msg msg--bot" id="welcome-msg">
+              <div class="msg__avatar msg__avatar--bot">S</div>
+              <div class="msg__body">
+                <div class="msg__meta"><span class="msg__who">SmartERP</span><span class="msg__tag">welcome</span></div>
+                <div class="msg__text">
+                  <p id="welcome-line">Signed in.</p>
+                  <p class="msg__muted">Ask anything about your scope of work — or pick a quick prompt in the sidebar.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="chips" id="quick-chips"></div>
+          <form class="composer__row" id="chat-form">
+            <textarea id="chat-input" class="composer__input" rows="1"
+              placeholder="Ask SmartERP…  (Enter to send · Shift+Enter for a new line)"
+              maxlength="1000"></textarea>
+            <button class="btn btn--primary composer__send" id="chat-send" type="submit" title="Send">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+          <div class="composer__foot">
+            <span id="composer-hint">Responses execute immediately when authorized — business approval rules still apply.</span>
+            <span id="char-count">0 / 1000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ ANALYTICS VIEW ═══════ -->
+      <div class="view view--analytics" id="view-analytics" hidden>
+        <div class="dash-head">
+          <div>
+            <h2>ERP analytics</h2>
+            <p id="dash-scope">—</p>
+          </div>
+          <div class="dash-head__right">
+            <span class="pill pill--time" id="dash-time">—</span>
+            <button class="btn btn--outline btn--sm" id="btn-refresh">↻ Refresh</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="panel-grid" id="panel-grid"></div>
+
+        <div class="status-panel">
+          <h3 class="panel__title">Status summary</h3>
+          <div class="status-list" id="status-list"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
