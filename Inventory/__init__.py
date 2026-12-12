@@ -1,1 +1,0 @@
-"""SmartERP department package."""
