@@ -1,150 +1,174 @@
-# SmartERP — Integrated Department Prototype
+# 🧠 SmartERP
 
-SmartERP integrates the five department codebases behind one **Master Orchestrator**. The user can type a request in ordinary language; the orchestrator uses Groq tool calling to select registered department tools, execute one or more operations across departments, pass results between steps, and return a plain-language answer.
+**Talk to your ERP like you'd talk to a colleague.**
 
-The project is delivered without a UI. Use the terminal entry point (`main.py`) or call the backend workflow programmatically. Knowledge/Documentation RAG is included. n8n and the unfinished persisted invoice-review approval workflow are intentionally excluded.
+SmartERP is an AI-powered assistant that connects five business departments behind one smart orchestrator. Type a request in plain English (or Arabic), and SmartERP picks the right tools, runs them across departments, and answers in plain language, while enforcing who is allowed to see and do what.
 
-## Departments
-- `Procurement/` — supplier, product search, purchase request, supplier comparison, purchase planning, and draft purchase orders.
-- `Inventory/` — stock availability, demand forecasting, stockout risk, replenishment planning, and goods-receipt tracking.
-- `HR/` — employee, attendance, leave, payroll, department, and HR reporting tools.
-- `Sales/` — quotations, sales orders, reservations, attendance/leave, and revenue analytics.
-- `Knowledge_Document/` — policy retrieval/compliance, document extraction, invoice reconciliation, duplicate detection, record matching, and RAG retrieval (Milestones 1–3 plus the retained RAG/audit components).
+> *"Find the available stock for SKU-001 and compare suppliers if stock is low."*
+> One sentence. Inventory check → supplier comparison → a clear answer.
 
-## Setup (Windows PowerShell)
-Run these commands from the folder containing `main.py`:
+---
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
+## ✨ Highlights
+
+- **One assistant, five departments**: Procurement, Inventory, HR, Sales, and Knowledge & Documents.
+- **Natural language in, real actions out**: an LLM (Groq) chooses tools; deterministic Python executes them.
+- **Security by design**: roles and permissions are enforced in code, never by the prompt. Identity always comes from the employee dataset.
+- **Safe purchasing**: purchase orders are created as **drafts only**. Nothing is approved or sent automatically.
+- **Cited answers**: policy and contract questions return traceable citations (BM25 retrieval).
+- **Works without the LLM too**: common requests are handled by a fast, deterministic router.
+- **Three ways to use it**: terminal, web GUI, or Python API.
+
+---
+
+## 🏗️ How it works
+
+```
+You ──► Guardrails ──► Identity check ──► Fast-route (regex) ──┐
+                                                               ├──► Department tools ──► CSV dataset
+                          Groq LLM tool-calling loop ──────────┘
 ```
 
-Open the root `.env` file and add your Groq API key:
+1. Your message is screened for prompt-injection.
+2. Your role and department are loaded from `dataset/employees.csv`. You can't claim a role by typing it.
+3. Common requests are answered instantly by the fast-route. Everything else goes to the LLM, which picks tools.
+4. Every tool call is re-authorized, validated, and logged.
+
+---
+
+## 🏢 Departments
+
+| Department | What it does |
+|---|---|
+| **Procurement** | Search products, compare suppliers, plan purchases, create purchase requests and draft POs |
+| **Inventory** | Stock levels, demand forecasting, stockout risk, replenishment plans, goods receipts |
+| **HR** | Employee profiles, payroll, reports, PO status and approvals |
+| **Sales** | Quotations, sales orders, inventory reservations, revenue analytics |
+| **Knowledge & Docs** | Policy retrieval and compliance, invoice reconciliation, duplicate detection, RAG search |
+
+---
+
+## 🚀 Quick start
+
+**1. Install**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+**2. Configure**: create a `.env` file in the project root:
 
 ```env
-GROQ_API_KEY=your_real_groq_api_key
+GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-120b
 SMARTERP_DATA_DIR=./dataset
 ```
 
-The API key is required for natural-language planning and tool selection. Do not share or commit `.env`. If you use another Groq model, make sure it supports function/tool calling.
+> The model must support tool calling. Never commit `.env`.
 
-## Run
+**3. Run**
 
-```powershell
+```bash
 python main.py
 ```
 
-Enter your employee ID and the matching company email when prompted. SmartERP loads your role and department from `dataset/employees.csv`; you cannot assign yourself a role by typing it. Then type requests normally, for example:
+Sign in with an employee ID and matching company email (for example `EMP-020` / `employee020@company.com`), then start asking.
+
+**Prefer a web UI?**
+
+```bash
+pip install fastapi uvicorn
+python -m gui.server               # → http://127.0.0.1:8000
+```
+
+---
+
+## 💬 Try asking
 
 - `Check whether we need to reorder any products.`
-- `Find the available stock for SKU-001 and compare suppliers if stock is low.`
-- `Check the status of purchase orders and identify any unmatched goods receipts.`
-- `Find the policy for supplier invoice approval and explain the requirements.`
+- `Compare suppliers for SKU-001, quantity 100.`
 - `Show my payroll for 2026-10.`
+- `What is the policy for supplier invoice approval?`
+- `What is the status of PO-006?`
 
-The model chooses from the tools registered by the department services. It can call multiple tools and departments during one request. If required information is missing, it should ask rather than invent values.
+---
 
-## Write-operation safety
-Authorized write operations execute immediately; there is no additional user confirmation prompt. Role-based access, input validation, business approval rules, segregation of duties, and purchase-order state transitions remain enforced. Purchase-order creation is draft-only: it does not approve, submit, or send a purchase order.
+## 🔐 Who can do what
 
-## Programmatic use
+| Role | Typical access |
+|---|---|
+| **Employee** | Own profile, payslip, leave balance, policy search |
+| **Manager** | Own department's data and tools; HR manager sees company-wide HR |
+| **Approver** | Purchase-order pipeline: approve, reject, mark received |
+
+Blocked requests get a clear **Access denied** message rather than a silent failure.
+
+---
+
+## 🧑‍💻 Use it from code
 
 ```python
 from shared.schemas import ToolRequest, UserContext
 from orchestrator_workflow import run_workflow
 
-# In an application, construct this only after authenticating the employee.
-# SmartERP reloads the role and department from employees.csv before execution.
 user = UserContext(employee_id="EMP-020", role="manager", department_id="DPT-02")
 
-# Natural-language request (requires GROQ_API_KEY)
-answer = run_workflow("Compare suppliers for SKU-001", user=user)
-print(answer.message)
+# Natural language
+print(run_workflow("Compare suppliers for SKU-001", user=user).message)
 
-# Typed request (does not require an LLM call)
-request = ToolRequest(
-    department="procurement",
-    tool="compare_suppliers",
-    arguments={"sku": "SKU-001", "quantity": 10},
-    user=user,
-)
-result = run_workflow(request)
-print(result.model_dump())
+# Typed request (no LLM call)
+result = run_workflow(ToolRequest(
+    department="procurement", tool="compare_suppliers",
+    arguments={"sku": "SKU-001", "quantity": 10}, user=user))
+print(result.data)
 ```
 
-## Shared data and integration notes
-All department adapters use the shared CSV files in `dataset/`. The canonical dataset is based on the supplied Procurement copy so its additional supplier row and audit event are retained; Sales' `quotation_lines.csv` and `reservations.csv` are also included. The source archives were not identical: the Procurement copy had nine supplier rows while Sales and Knowledge/Documentation had eight, and Procurement had one additional audit event. The integrated dataset retains the Procurement version; confirm with the team that the additional supplier is intended business data.
+---
 
-`orchestrator.py` owns tool discovery, LLM planning, multi-tool execution, guardrails, authorization checks, and central logging. `orchestrator_workflow.py` accepts either natural-language text or a typed `ToolRequest`. Department business rules remain in their original tools/services.
+## 📁 Project structure
 
-## Tests
-Run from the project root:
-
-```powershell
-python -m pytest tests Procurement/tests Inventory/tests HR/tests Sales/test_main.py Knowledge_Document/abdelrahman/milestone_1/tests Knowledge_Document/abdelrahman/milestone_2/tests -q
+```
+SmartERP/
+├── main.py                  # Terminal app
+├── orchestrator.py          # The brain: tools, routing, LLM loop
+├── orchestrator_workflow.py # run_workflow() entry point
+├── services/                # Department adapters
+├── Procurement/  Inventory/  HR/  Sales/  Knowledge_Document/
+├── shared/                  # Permissions, identity, schemas, CSV database
+├── gui/                     # FastAPI server + web app
+├── dataset/                 # Shared CSV data
+└── tests/                   # Integration and scenario tests
 ```
 
-## Prototype limitations and security
-- The terminal demo login checks an employee ID and company email against the local CSV dataset. It is not production authentication. Do not expose this application to a network or production users until a trusted login layer supplies verified identity and role information.
-- CSV file locking is process-local and does not provide safe multi-process transactions. Use a transactional database before multi-user deployment.
-- Department tools retain their own permission and validation behavior. Review roles and approval rules before production use.
-- Natural-language planning depends on the configured Groq API and model availability. Tool execution remains deterministic and is validated by the department services.
-- n8n workflows and the persisted invoice-review approval workflow are out of scope for this build.
+---
 
+## 🧪 Tests
 
-## Milestone 3–4 support dependencies
-The standalone top-level `smarterp_agents/` and `smarterp_hr/` directories have been removed. The modules still required by Abdelrahman’s Milestone 3/4 code are now organized under the project’s existing `shared/` package:
-
-- `shared/agent_support/agents/` — agent contracts, guardrails, orchestrator support, and the compatibility app used by the milestone tests.
-- `shared/hr_support/hr/` — `CallerContext`, audit helpers, and the HR tool/database support required by the milestone agent framework.
-- Milestone 3/4 modules import these through `shared.agent_support.agents` and `shared.hr_support.hr`; there are no remaining Python imports from the removed top-level package names.
-
-These are support modules, not a second Master Orchestrator: the project-level `orchestrator.py` remains the SmartERP Master Orchestrator used by the integrated application.
-
-## Knowledge RAG (Milestones 3–4)
-- Added Abdelrahman's Milestones 3 and 4 source modules under `Knowledge_Document/abdelrahman/`.
-- Added the `rag_query` Master Orchestrator tool. It performs deterministic BM25 retrieval over the canonical `policies.csv` and `contracts.csv`, filters eligible chunks by the employee profile's role/domain before ranking, and returns citation metadata.
-- Citation verification checks that returned chunk/document IDs exist in the authorized corpus; it is a structural check, not proof that generated prose is semantically entailed by a source.
-- The unfinished M4 persisted document-review and invoice-review-gate modules and their dedicated tests have been removed from this delivery to avoid shipping an unintegrated workflow. The RAG citation module and SQLite audit sink are retained because the integrated agent application uses them.
-- RAG prototype identity/roles are resolved from `dataset/employees.csv`. This is not production-grade login/JWT authentication.
-
-## HR access control
-- Employees can view their own profile and payslip, but cannot view another employee's individual payroll or list employee records.
-- Managers can view employee records and department totals only within their own department. The HR department manager can access HR-wide employee and report operations.
-- Employee updates and department assignments are restricted to the HR manager and the trusted internal system identity.
-- Caller roles and departments are reloaded from `dataset/employees.csv`; a role typed into the terminal or included in a prompt is not authoritative.
-- The terminal demo login checks the employee ID and matching company email. This is a prototype identity check, not production SSO/MFA.
-
-
-## Run the backend (Windows PowerShell)
-```powershell
-# From the SmartERP project root, after activating the virtual environment:
-pip install -r requirements.txt
-python main.py
+```bash
+python -m pytest tests Procurement/tests Inventory/tests HR/tests Sales/test_main.py \
+  Knowledge_Document/abdelrahman/milestone_1/tests \
+  Knowledge_Document/abdelrahman/milestone_2/tests -q
 ```
 
-## Latest verification
-- Full test suite: 303 passed, 0 failed (9 non-failing warnings).
-- Python compilation passed.
-- The top-level UI file and Streamlit dependencies have been removed from this backend-only package.
-- Live Groq tool-calling and the Windows terminal login have not been tested in this environment; add your own `.env` API key and verify on your machine.
+No API key or network needed for the test suite.
 
+---
 
-## Added deterministic query/report tools
-The integrated backend also exposes shared, permission-checked operations for:
-- Product catalog searches and product counts (Procurement/Inventory managers).
-- Stock-filtered product lists (Inventory/Procurement managers).
-- Supplier-product offer lists without requiring a supplier ID (Procurement/Inventory managers).
-- Invoice lookup (Finance managers).
-- The signed-in employee's leave balance; HR may retrieve another employee's balance.
-- Purchase-request filtering (Procurement managers/HR).
-- Attendance JSON reports for an employee (HR only) or an authorized department.
-- Purchase-order and supplier/product counts within the caller's authorization scope.
+## ⚠️ Prototype notes
 
-Department names such as `Finance` and `Procurement` are resolved to canonical department IDs from `dataset/departments.csv`. The backend includes deterministic handling for common read/report requests so users do not need to supply internal IDs when a department name is sufficient.
+- **Demo login only**: employee ID plus email is not production authentication. Don't expose this to a network or real users without a proper identity layer.
+- **CSV storage**: great for a prototype, not safe for multiple concurrent users. Use a real database before scaling.
+- **Writes run immediately** when the user is authorized; business rules and approvals still apply.
+- **Forecasts** are an explainable baseline, not a validated ML model.
 
-Reports are written to `output/reports/` and their JSON data is also returned to the terminal. The LLM tool list is filtered by the signed-in user's role and department to reduce request size and Groq TPM pressure. This reduces token usage but does not guarantee a provider request can never exceed a model's current TPM limit.
+---
+
+## 🛠️ Built with
+
+Python · Pydantic · pandas · Groq (LLM tool calling) · FastAPI · pytest
+
+---
+
+*Built as a DEPI graduation project.*
