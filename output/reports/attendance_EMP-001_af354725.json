@@ -1,0 +1,11 @@
+{
+  "report_type": "attendance",
+  "scope": "EMP-001",
+  "records": 65,
+  "present": 59,
+  "late": 2,
+  "absent": 2,
+  "leave": 2,
+  "attendance_rate_pct": 93.85,
+  "generated_at": "2026-12-04T02:08:58"
+}

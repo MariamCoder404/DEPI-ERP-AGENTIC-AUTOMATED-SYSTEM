@@ -1,0 +1,18 @@
+{
+  "report_type": "headcount",
+  "scope": "Human Resources",
+  "generated_by": "EMP-005",
+  "generated_at": "2026-12-09T06:02:43",
+  "rows": [
+    {
+      "department": "Human Resources",
+      "total": 4,
+      "active": 4,
+      "employees_by_role": {
+        "employee": 3,
+        "manager": 1,
+        "approver": 0
+      }
+    }
+  ]
+}

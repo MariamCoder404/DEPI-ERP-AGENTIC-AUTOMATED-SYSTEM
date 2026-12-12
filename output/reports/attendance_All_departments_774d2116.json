@@ -1,0 +1,11 @@
+{
+  "report_type": "attendance",
+  "scope": "All departments",
+  "records": 1625,
+  "present": 1446,
+  "late": 77,
+  "absent": 50,
+  "leave": 52,
+  "attendance_rate_pct": 93.72,
+  "generated_at": "2026-12-04T14:26:09"
+}

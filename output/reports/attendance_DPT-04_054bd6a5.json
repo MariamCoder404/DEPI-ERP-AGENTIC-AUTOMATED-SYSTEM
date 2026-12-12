@@ -1,0 +1,11 @@
+{
+  "report_type": "attendance",
+  "scope": "DPT-04",
+  "records": 260,
+  "present": 233,
+  "late": 7,
+  "absent": 8,
+  "leave": 12,
+  "attendance_rate_pct": 92.31,
+  "generated_at": "2026-12-09T06:46:13"
+}

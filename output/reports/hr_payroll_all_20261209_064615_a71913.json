@@ -1,0 +1,56 @@
+{
+  "report_type": "payroll",
+  "scope": "All departments",
+  "generated_by": "EMP-005",
+  "generated_at": "2026-12-09T06:46:15",
+  "rows": [
+    {
+      "department": "Sales",
+      "pay_period": "2026-10",
+      "employees": 4,
+      "total_base_salary": 39000.0,
+      "total_net_pay": 39780.0,
+      "avg_net_pay": 9945.0
+    },
+    {
+      "department": "Procurement",
+      "pay_period": "2026-10",
+      "employees": 5,
+      "total_base_salary": 54000.0,
+      "total_net_pay": 55080.0,
+      "avg_net_pay": 11016.0
+    },
+    {
+      "department": "Inventory",
+      "pay_period": "2026-10",
+      "employees": 4,
+      "total_base_salary": 48000.0,
+      "total_net_pay": 48960.0,
+      "avg_net_pay": 12240.0
+    },
+    {
+      "department": "Finance",
+      "pay_period": "2026-10",
+      "employees": 4,
+      "total_base_salary": 57000.0,
+      "total_net_pay": 58140.0,
+      "avg_net_pay": 14535.0
+    },
+    {
+      "department": "Human Resources",
+      "pay_period": "2026-10",
+      "employees": 4,
+      "total_base_salary": 60000.0,
+      "total_net_pay": 61200.0,
+      "avg_net_pay": 15300.0
+    },
+    {
+      "department": "Operations",
+      "pay_period": "2026-10",
+      "employees": 4,
+      "total_base_salary": 56000.0,
+      "total_net_pay": 57120.0,
+      "avg_net_pay": 14280.0
+    }
+  ]
+}

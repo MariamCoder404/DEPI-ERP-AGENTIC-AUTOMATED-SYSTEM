@@ -1,0 +1,92 @@
+{
+  "report_type": "performance",
+  "scope": "All departments",
+  "generated_by": "EMP-005",
+  "generated_at": "2026-12-04T14:25:41",
+  "rows": [
+    {
+      "department": "Sales",
+      "period": "2026-Q3",
+      "employees": 4,
+      "avg_tasks_completed": 28.0,
+      "avg_on_time_rate": 0.87,
+      "avg_quality_score": 78.55,
+      "avg_utilization_rate": 0.78,
+      "ratings": {
+        "A": 1,
+        "B": 3,
+        "C": 0
+      }
+    },
+    {
+      "department": "Procurement",
+      "period": "2026-Q3",
+      "employees": 5,
+      "avg_tasks_completed": 25.6,
+      "avg_on_time_rate": 0.83,
+      "avg_quality_score": 83.78,
+      "avg_utilization_rate": 0.86,
+      "ratings": {
+        "A": 1,
+        "B": 3,
+        "C": 1
+      }
+    },
+    {
+      "department": "Inventory",
+      "period": "2026-Q3",
+      "employees": 4,
+      "avg_tasks_completed": 26.5,
+      "avg_on_time_rate": 0.87,
+      "avg_quality_score": 79.3,
+      "avg_utilization_rate": 0.75,
+      "ratings": {
+        "A": 3,
+        "B": 0,
+        "C": 1
+      }
+    },
+    {
+      "department": "Finance",
+      "period": "2026-Q3",
+      "employees": 4,
+      "avg_tasks_completed": 29.0,
+      "avg_on_time_rate": 0.79,
+      "avg_quality_score": 81.3,
+      "avg_utilization_rate": 0.86,
+      "ratings": {
+        "A": 3,
+        "B": 0,
+        "C": 1
+      }
+    },
+    {
+      "department": "Human Resources",
+      "period": "2026-Q3",
+      "employees": 4,
+      "avg_tasks_completed": 24.0,
+      "avg_on_time_rate": 0.82,
+      "avg_quality_score": 82.25,
+      "avg_utilization_rate": 0.79,
+      "ratings": {
+        "A": 1,
+        "B": 3,
+        "C": 0
+      }
+    },
+    {
+      "department": "Operations",
+      "period": "2026-Q3",
+      "employees": 4,
+      "avg_tasks_completed": 33.25,
+      "avg_on_time_rate": 0.89,
+      "avg_quality_score": 79.92,
+      "avg_utilization_rate": 0.87,
+      "ratings": {
+        "A": 1,
+        "B": 1,
+        "C": 2
+      }
+    }
+  ]
+}
